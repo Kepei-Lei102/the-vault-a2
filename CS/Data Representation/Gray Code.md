@@ -1,5 +1,7 @@
 ---
 chinese: 格雷码 (géléimǎ)
+aliases:
+  - 格雷码
 prerequisites:
   - "[[Number Bases]]"
   - "[[Bitwise Operations]]"
@@ -149,7 +151,7 @@ This is the honest reason Gray codes exist and matter: "change one bit" *means* 
 
 Count in Gray, and the single flipping bit *is* the instruction: in the Tower of Hanoi it names the one disc to lift, and in **九连环** it names the one ring to slip free. Two puzzles centuries and a continent apart, both running the same one-bit-at-a-time sequence.
 
-![[gray-hanoi-and-chinese-rings.png|697]]
+![[gray-hanoi-and-chinese-rings.webp|697]]
 
 ---
 

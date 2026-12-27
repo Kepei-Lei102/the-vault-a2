@@ -1,5 +1,7 @@
 ---
 chinese: 韦恩图 (wéi'ēn tú)
+aliases:
+  - 韦恩图
 prerequisites:
   - "[[Set]]"
   - "[[Element]]"
@@ -96,7 +98,7 @@ For sets $A$, $B$, and $C$ inside $\xi$, there are exactly **8 regions** (Extend
 | ⑧ | $(A \cup B \cup C)'$ — none |
 
 > [!tip] Why 8?
-> Each element has 3 yes/no choices: in $A$? in $B$? in $C$? That gives $2^3 = 8$ combinations. See [[Indices]].
+> Each element has 3 yes/no choices: in $A$? in $B$? in $C$? That gives $2^3 = 8$ combinations. See [[Laws of Indices|Indices]].
 
 ## How to Solve Venn Diagram Problems
 

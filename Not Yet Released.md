@@ -3,8 +3,8 @@
 > These cards **exist** and are written. They are simply not part of your
 > course yet — they arrive as we reach them.
 
-> **Edition** `student-2026-11-19` · built 2026-11-19 from commit `3ea237a`  
-> 468 cards · 735 diagrams · 152 explainers · 162 illustrations
+> **Edition** `student-2026-12-27` · built 2026-12-27 from commit `bc7f439` + uncommitted changes  
+> 475 cards · 741 diagrams · 154 explainers · 170 illustrations
 
 ---
 
@@ -27,10 +27,11 @@ the agent reading this vault knows the difference.
 - Anatomy of a Tech Stack
 - Balanced Trees
 - Clock Domains and Metastability
+- Concurrency
 - Data Protection and Privacy
 - Digital Audio Workstation
 - Digital Currency and Blockchain
-- Half-Adder and Full-Adder
+- Encryption
 - Heaps and Priority Queues
 - How a Chip Is Made
 - How a Language Model Works
@@ -40,10 +41,10 @@ the agent reading this vault knows the difference.
 - Java Objects, References and Strings
 - Java Values and Expressions
 - Memory Allocation and the Heap
+- Networks
 - NoSQL and Distributed Data
-- Parallel and External Sorting
 - Privacy-Preserving Computation
 - RAID
-- The GPU — From Triangles to Tensors
+- The Internet and the Web
 - The Modern CPU vs the Textbook Model
 - Version Control

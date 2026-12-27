@@ -1,7 +1,8 @@
 ---
 chinese: 冯·诺依曼机 (Féng·Nuòyīmàn jī)
-prerequisites:
-  - "[[Turing Machine]]"
+aliases:
+  - 冯·诺依曼机
+prerequisites: []
 leads_to:
   - "[[CPU Architecture and the Fetch-Execute Cycle]]"
   - "[[The Feynman Technique]]"

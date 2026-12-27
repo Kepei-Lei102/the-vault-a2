@@ -1,12 +1,10 @@
 ---
 chinese: 图灵机 (Túlíng jī)
+aliases:
+  - 图灵机
 prerequisites:
   - "[[Recursion]]"
-  - "[[Turing at Bletchley]]"
-  - "[[von Neumann the Martian]]"
-  - "[[Hilbert vs Brouwer]]"
 leads_to:
-  - "[[Von Neumann machine]]"
   - "[[P vs NP]]"
   - "[[Gödel's Incompleteness Theorems]]"
   - "[[The Turing Test]]"
@@ -151,7 +149,7 @@ We argue **by contradiction**. The shape is *"if a halting-decider exists, then 
 
 The trick — feed a machine a description of *itself* and make it disagree with its own verdict — is the same **diagonal argument** Cantor used to show the real numbers cannot be listed. Turing turned that piece of set theory into a fact about *machines*: there are perfectly precise yes/no questions ("does this program halt?") that **no algorithm can ever answer in general**. Not "we haven't found the algorithm yet" — *there is no such algorithm, and there never will be.* Mathematics has a hard edge, and Turing found it with a machine made of paper.
 
-![[halting-problem-comic.png|697]]
+![[halting-problem-comic.webp|697]]
 *The proof has a sense of humour. **H** is the would-be oracle; **D** is the troublemaker built to do the **opposite** of whatever H predicts. Ask H about D running on *itself*, and no answer it gives can avoid coming true backwards — so H melts down.*
 
 The same collision, drawn as a precise diagram:

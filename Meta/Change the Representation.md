@@ -1,10 +1,13 @@
 ---
 chinese: 换一种表示 (huàn yī zhǒng biǎoshì)
+aliases:
+  - 换一种表示
 prerequisites:
   - "[[Chain of Thought]]"
 leads_to: []
 teach_together:
   - "[[When a Model Breaks]]"
+  - "[[From Instinct to Equations]]"
 tags:
   - subject/methodology
   - domain/problem-solving

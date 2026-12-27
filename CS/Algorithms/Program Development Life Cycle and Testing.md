@@ -1,11 +1,11 @@
 ---
 chinese: 程序开发生命周期与测试 (chéngxù kāifā shēngmìng zhōuqī yǔ cèshì)
+aliases:
+  - 程序开发生命周期与测试
 prerequisites:
   - "[[Programming Fundamentals]]"
   - "[[Program Design]]"
   - "[[Cambridge Pseudocode]]"
-  - "[[Compilers and Interpreters]]"
-  - "[[Learning as Verification]]"
 leads_to:
   - "[[Ethics and Ownership]]"
   - "[[File Processing and Exception Handling]]"

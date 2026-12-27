@@ -1,5 +1,7 @@
 ---
 chinese: 根的对称函数 (gēn de duìchèn hánshù)
+aliases:
+  - 根的对称函数
 prerequisites:
   - "[[Quadratic Equations]]"
   - "[[Polynomial Division]]"

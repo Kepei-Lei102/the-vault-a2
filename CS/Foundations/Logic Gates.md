@@ -1,10 +1,11 @@
 ---
 chinese: 逻辑门 (luójí mén)
+aliases:
+  - 逻辑门
 prerequisites:
   - "[[Logic]]"
   - "[[Number Bases]]"
   - "[[Set Operations]]"
-  - "[[Truth Table (Vocab)]]"
 leads_to:
   - "[[The Transistor as a Switch — How Analog Becomes Digital]]"
   - "[[Half-Adder and Full-Adder]]"
@@ -163,7 +164,7 @@ $$F = A \oplus B$$
 | 1 | 0 | 1 |
 | 1 | 1 | 0 |
 
-XOR is 1 when the inputs **differ**, 0 when they **match**. The everyday "tea or coffee, not both" version of "or." It's also the **adder bit without carry** — when you add two bits, the sum-bit (modulo 2) is the XOR (see **Half-Adder and Full-Adder** *(not yet released)* for the full arithmetic story).
+XOR is 1 when the inputs **differ**, 0 when they **match**. The everyday "tea or coffee, not both" version of "or." It's also the **adder bit without carry** — when you add two bits, the sum-bit (modulo 2) is the XOR (see [[Half-Adder and Full-Adder]] for the full arithmetic story).
 
 > [!warning] XOR is not OR
 > Students misread $A \oplus B$ as $A + B$ all the time. The give-away difference is the bottom-right cell: $1 \oplus 1 = 0$ but $1 + 1 = 1$. If both inputs are 1, OR says yes, XOR says no.
@@ -399,7 +400,7 @@ Recall that XOR computes the *sum-modulo-2* of two bits. Pair that with AND, whi
 | 1 | 0 | 1 | 0 |
 | 1 | 1 | 0 | 1 |
 
-Chain half-adders together (with a "carry-in" input on each) and you get a **full-adder**; chain $n$ full-adders together and you have an **$n$-bit ripple-carry adder** — a circuit that adds two $n$-bit binary numbers. Every arithmetic logic unit (ALU) in every CPU starts here. The complete development belongs to **Half-Adder and Full-Adder** *(not yet released)*; for now, the message is: **arithmetic is built out of gates**, not the other way round.
+Chain half-adders together (with a "carry-in" input on each) and you get a **full-adder**; chain $n$ full-adders together and you have an **$n$-bit ripple-carry adder** — a circuit that adds two $n$-bit binary numbers. Every arithmetic logic unit (ALU) in every CPU starts here. The complete development belongs to [[Half-Adder and Full-Adder]]; for now, the message is: **arithmetic is built out of gates**, not the other way round.
 
 ### Reversible computing and quantum gates
 
@@ -445,16 +446,16 @@ Exam notes:
 - **CS application:** [[Bitwise Operations]] — these same gates applied to *every bit of a whole word at once* (AND/OR/XOR/NOT as masks), plus shifts; how the gates become an everyday programming tool.
 
 - **Mathematical extensions:**
-   - [[Truth Table (Vocab)]] — the lookup-table notation used throughout this card.
+   - [[Logic|Truth Table (Vocab)]] — the lookup-table notation used throughout this card.
    - [[Set Operations]] — AND/OR are isomorphic to intersection/union on sets; the Boolean algebra of $\{0, 1\}$ and the Boolean algebra of sets are the same algebra.
    - [[Boolean Algebra]] — formal manipulation of AND/OR/NOT expressions; the *minimisation* problem that DNF leaves open.
    - [[Karnaugh Maps]] — visual minimisation technique for up to 4–6 variables.
 
 - **Forward into computer science:**
-   - **Half-Adder and Full-Adder** *(not yet released)* — arithmetic from gates; XOR + AND combine into a single-bit adder, then chained for multi-bit arithmetic.
+   - [[Half-Adder and Full-Adder]] — arithmetic from gates; XOR + AND combine into a single-bit adder, then chained for multi-bit arithmetic.
    - [[Recursion]] — a different way of building complex things from simple parts; the dual to "compose gates from simpler gates."
 
-- **Physics floor:** [[The Transistor as a Switch — How Analog Becomes Digital]] — field-controlled channels, CMOS, noise margins, restoration, switching delay and energy. [[Semiconductors]] is the broader materials connection.
+- **Physics floor:** [[The Transistor as a Switch — How Analog Becomes Digital]] — field-controlled channels, CMOS, noise margins, restoration, switching delay and energy. [[The Transistor as a Switch — How Analog Becomes Digital|Semiconductors]] is the broader materials connection.
 
 - **History bridge:** [[Stories/The Boolean-to-Silicon Bridge]] — Sheffer 1913 (the algebraic universality of the stroke), Shannon's 1937 MIT Master's thesis (the first to realise Boolean algebra could describe switching circuits, often called *the most important Master's thesis of the twentieth century*), and von Neumann + Turing on the universality of computation. Three classical milestones; one through-line.
 

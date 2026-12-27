@@ -1,5 +1,7 @@
 ---
-chinese: "你是架构师，AI 是砌砖工 (nǐ shì jiàgòushī, AI shì qìzhuāngōng)"
+chinese: 你是架构师，AI 是砌砖工 (nǐ shì jiàgòushī, AI shì qìzhuāngōng)
+aliases:
+  - 你是架构师，AI 是砌砖工
 prerequisites:
   - "[[Forward Reading and Problem Discovery]]"
   - "[[Chain of Thought]]"

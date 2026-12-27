@@ -1,5 +1,7 @@
 ---
 chinese: 数学归纳法 (shùxué guīnàfǎ)
+aliases:
+  - 数学归纳法
 prerequisites:
   - "[[Logic]]"
   - "[[Sequences]]"
@@ -97,7 +99,7 @@ The domino picture is exact, not decorative: pillar 1 pushes the first domino; p
 
 Why is this *valid*? Because of what the integers **are**. Every integer $n \geq n_0$ is reachable from $n_0$ by finitely many $+1$ steps — that is not a theorem about the integers so much as the *definition* of them ([[Natural Numbers]]: Peano made "induction works" one of the axioms that pin down what "natural number" means). The inductive step is a relay theorem proved once, then invoked along the exact route by which every integer is built: $P(5)$ holds because $P(4) \Rightarrow P(5)$, because $P(3) \Rightarrow P(4)$, … down a *finite* chain to the base. Induction is infinitely many modus ponens for the price of one implication.
 
-There is a second lens, and it is a [[Proof by Contradiction]] worth doing slowly. Rephrase the claim as "if both pillars hold, then no counterexample exists," and name the negation explicitly: *a counterexample exists.*
+There is a second lens, and it is a [[Logic|Proof by Contradiction]] worth doing slowly. Rephrase the claim as "if both pillars hold, then no counterexample exists," and name the negation explicitly: *a counterexample exists.*
 
 1. Suppose some values $\geq n_0$ falsify $P$. Every non-empty set of integers bounded below has a **least** element — so there is a *smallest* failure, $m$. (The minimal criminal.)
 2. $m \neq n_0$, because the base case checked $P(n_0)$ directly.
@@ -300,7 +302,7 @@ Starting from the target equality at $k+1$ and manipulating both sides until som
 - **Leads to:** [[Summation of Series]] — the standard results $\sum r, \sum r^2, \sum r^3$ this method certifies; [[Recursion]] — induction made executable: same base, same step, computing instead of proving; [[Natural Numbers]] — induction promoted from method to axiom (teach together).
 - **Proof in the wild:** [[Power Rule]] — the rule every calculus student uses daily, in three lines (Example 6); [[Euler's Formula and De Moivre's Theorem]] — de Moivre for integer $n$, proved by induction; [[Binomial Theorem]] — the classic inductive proof via Pascal's rule, and the other road to the power rule.
 - **Proof ingredient:** [[Product Rule]] — proved from first principles, so the inductive step of Example 6 borrows nothing it is trying to prove.
-- **Kindred:** [[Matrix]] — the multiplication engine under Example 3; [[Eigenvalues and Eigenvectors]] — why Example 3's answer is built from $1^n$ and $2^n$; [[Proof by Contradiction]] — the minimal-criminal lens; [[Chain of Thought]] — where induction sits among the proof structures; [[Gödel's Incompleteness Theorems]] — the method's outer edge.
+- **Kindred:** [[Matrix]] — the multiplication engine under Example 3; [[Eigenvalues and Eigenvectors]] — why Example 3's answer is built from $1^n$ and $2^n$; [[Logic|Proof by Contradiction]] — the minimal-criminal lens; [[Chain of Thought]] — where induction sits among the proof structures; [[Gödel's Incompleteness Theorems]] — the method's outer edge.
 - **For 9231 students:** the standard sums $\sum r$, $\sum r^2$, $\sum r^3$ are *printed* in MF19's Further Pure list — the exam hands you the destination because the marks are in the journey. (Booklet-wide audit: [[MF19 Reference (9231)]].)
 
 ## LaTeX Reference

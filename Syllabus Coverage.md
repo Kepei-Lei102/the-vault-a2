@@ -10,32 +10,28 @@ not a claim that the point is unimportant. Ask your tutor (or the AI reading thi
 vault) to search the cards before concluding anything is missing: the same content
 is often taught under a different heading.
 
-> **Edition** `student-2026-11-19` · built 2026-11-19 from commit `3ea237a`  
-> 468 cards · 735 diagrams · 152 explainers · 162 illustrations
+> **Edition** `student-2026-12-27` · built 2026-12-27 from commit `bc7f439` + uncommitted changes  
+> 475 cards · 741 diagrams · 154 explainers · 170 illustrations
 
 ---
 
 ## Cambridge IGCSE 0478 Computer Science
 
-*36 syllabus points · 56 card references*
+*32 syllabus points · 52 card references*
 
 | Syllabus point | Cards |
 |---|---|
 | 1.1 | [[Bitwise Operations]], [[Number Bases]], [[Overflow and Underflow]], [[Two's Complement]] |
 | 1.2 | [[Image Encoding]], [[Sound Encoding]], [[Text Encoding]] |
 | 1.3 | [[Compression]], [[Storage Units (Vocab)]] |
-| 2.1 | [[Networks]] |
 | 2.2 | [[Error Detection and Correction]] |
-| 2.3 | [[Encryption]] |
 | 3 | [[Pipelining and Simultaneous Multithreading]] |
 | 3.1 | [[Assembly Language]], [[CPU Architecture and the Fetch-Execute Cycle]], [[Embedded Systems]], [[RAM and the Memory Hierarchy]], [[Von Neumann machine]] |
 | 3.2 | [[Input and Output Devices]], [[Sensors and Control Systems]] |
 | 3.3 | [[RAM and the Memory Hierarchy]], [[Secondary Storage]] |
-| 3.4 | [[The Internet and the Web]] |
 | 4.1 | [[File Systems]], [[Interrupt Handling]], [[Operating Systems]] |
 | 4.2 | [[Compilers and Interpreters]] |
 | 4.2.1 | [[Assembly Language]] |
-| 5.1 | [[The Internet and the Web]] |
 | 5.3 | [[Data Security]] |
 | 6.1 | [[Automated Systems and Robotics]] |
 | 6.2 | [[Automated Systems and Robotics]] |
@@ -387,14 +383,13 @@ is often taught under a different heading.
 
 ## Cambridge A-Level 9618 Computer Science
 
-*46 syllabus points · 87 card references*
+*42 syllabus points · 85 card references*
 
 | Syllabus point | Cards |
 |---|---|
 | 1.1 | [[Floating-Point Representation]], [[Number Bases]], [[Overflow and Underflow]], [[Storage Units (Vocab)]], [[Text Encoding]], [[Two's Complement]] |
 | 1.2 | [[Image Encoding]], [[Sound Encoding]] |
 | 1.3 | [[Compression]] |
-| 2.1 | [[The Internet and the Web]] |
 | 3.1 | [[Embedded Systems]], [[Input and Output Devices]], [[RAM and the Memory Hierarchy]], [[Secondary Storage]], [[Sensors and Control Systems]] |
 | 3.2 | [[Logic Gates]] |
 | 4.1 | [[CPU Architecture and the Fetch-Execute Cycle]], [[Interrupt Handling]], [[Pipelining and Simultaneous Multithreading]], [[RAM and the Memory Hierarchy]], [[Von Neumann machine]] |
@@ -423,13 +418,10 @@ is often taught under a different heading.
 | 13.1 | [[User-Defined Data Types]] |
 | 13.2 | [[Hash Tables]] |
 | 13.3 | [[Floating-Point Representation]] |
-| 14.1 | [[Networks]] |
-| 14.2 | [[Networks]] |
-| 15.1 | [[CISC vs RISC]], [[Operating Systems]], [[Pipelining and Simultaneous Multithreading]] |
-| 15.2 | [[Boolean Algebra]], [[Flip-Flops]], [[Karnaugh Maps]], [[Logic Gates]] |
+| 15.1 | [[CISC vs RISC]], [[Operating Systems]], [[Pipelining and Simultaneous Multithreading]], [[The GPU — From Triangles to Tensors]] |
+| 15.2 | [[Boolean Algebra]], [[Flip-Flops]], [[Half-Adder and Full-Adder]], [[Karnaugh Maps]], [[Logic Gates]] |
 | 16.1 | [[Interrupt Handling]], [[Operating Systems]] |
 | 16.2 | [[Compilers and Interpreters]] |
-| 17.1 | [[Encryption]] |
 | 18.1 | [[Artificial Intelligence]], [[Graphs]] |
 | 19.1 | [[Big-O Notation]], [[Binary Trees]], [[Graphs]], [[Hash Tables]], [[Linked List]], [[Stacks and Queues]] |
 | 19.1a | [[Searching]] |
@@ -648,11 +640,12 @@ is often taught under a different heading.
 
 ## AP Physics 2
 
-*17 syllabus points · 19 card references*
+*18 syllabus points · 20 card references*
 
 | Syllabus point | Cards |
 |---|---|
 | 13.1 | [[Reflection and Refraction]] |
+| 13.2 | [[Curved Mirrors]] |
 | 13.3 | [[Reflection and Refraction]] |
 | 13.4 | [[Lenses and Image Formation]] |
 | 14.1 | [[Progressive Waves]] |
@@ -744,20 +737,17 @@ is often taught under a different heading.
 
 ## IB Computer Science
 
-*19 syllabus points · 32 card references*
+*16 syllabus points · 30 card references*
 
 | Syllabus point | Cards |
 |---|---|
-| A1.1 | [[CPU Architecture and the Fetch-Execute Cycle]], [[Input and Output Devices]], [[Pipelining and Simultaneous Multithreading]], [[RAM and the Memory Hierarchy]], [[Secondary Storage]] |
+| A1.1 | [[CPU Architecture and the Fetch-Execute Cycle]], [[Compression]], [[Input and Output Devices]], [[Pipelining and Simultaneous Multithreading]], [[RAM and the Memory Hierarchy]], [[Secondary Storage]], [[The GPU — From Triangles to Tensors]] |
 | A1.2 | [[Logic Gates]], [[Number Bases]] |
 | A1.3 | [[File Systems]], [[Operating Systems]], [[Sensors and Control Systems]] |
-| A2.1 | [[Networks]] |
-| A2.2 | [[Networks]], [[The Internet and the Web]] |
-| A2.3 | [[Compression]], [[Networks]] |
 | A3.1 | [[Relational Databases]] |
 | A3.2 | [[Relational Databases]] |
 | A3.3 | [[SQL]] |
-| A4.1 | [[Artificial Intelligence]] |
+| A4.1 | [[Artificial Intelligence]], [[The GPU — From Triangles to Tensors]] |
 | A4.3 | [[Artificial Intelligence]] |
 | B2.1 | [[Programming Fundamentals]] |
 | B2.2 | [[Arrays]], [[Stacks and Queues]] |

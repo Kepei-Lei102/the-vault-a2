@@ -5,6 +5,7 @@ aliases:
   - MOSFET
   - Digital Abstraction
   - Noise Margin
+  - 晶体管开关与数字信号
 prerequisites:
   - "[[Electric Field]]"
   - "[[Capacitors]]"
@@ -310,7 +311,7 @@ For a logic-circuit question, use the stated Boolean behaviour. For the engineer
 - **[[Flip-Flops]]** — combining gates with feedback makes storage; timing brings additional obligations.
 - **[[Quantum Tunnelling]]** — leakage in scaled devices and deliberate charge transfer in flash memory.
 - **[[The Boolean-to-Silicon Bridge]]** — the historical route from logical operations to switching circuits.
-- ****The GPU — From Triangles to Tensors** *(not yet released)*** — doing more operations at once still faces charge movement, bandwidth and power constraints.
+- **[[The GPU — From Triangles to Tensors]]** — doing more operations at once still faces charge movement, bandwidth and power constraints.
 - **[[Change the Representation]]** — interpreting voltage bands as bits preserves the distinction useful for computation while discarding harmless analog detail.
 
 ## LaTeX Reference

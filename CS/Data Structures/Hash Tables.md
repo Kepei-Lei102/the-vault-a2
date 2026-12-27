@@ -1,10 +1,14 @@
 ---
 chinese: 哈希表 (hāxībiǎo)
+aliases:
+  - Hashing
+  - 哈希表
 prerequisites:
   - "[[Arrays]]"
   - "[[Linked List]]"
   - "[[File Handling]]"
   - "[[Big-O Notation]]"
+  - "[[Information Theory]]"
 leads_to:
   - "[[Graphs]]"
   - "[[NoSQL and Distributed Data]]"

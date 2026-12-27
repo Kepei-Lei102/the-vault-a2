@@ -1,5 +1,7 @@
 ---
 chinese: 文件系统 (wénjiàn xìtǒng)
+aliases:
+  - 文件系统
 prerequisites:
   - "[[Secondary Storage]]"
   - "[[Operating Systems]]"
@@ -78,7 +80,7 @@ The metadata record need not contain the name: several directory entries can nam
 
 A directory hierarchy is a **general tree**, not necessarily a [[Binary Trees|binary tree]]: one folder may have hundreds of children. Hard links and symbolic links complicate the tree picture; the namespace can contain several routes to an object. Internally, large directories may use hashing or tree indexes so lookup need not scan every name.
 
-**Permissions and encryption answer different questions.** Permissions tell a cooperating OS which user may perform an operation; [[Encryption]] protects the representation of the bytes using a key. A read-only permission bit is not a cryptographic lock on a removed drive.
+**Permissions and encryption answer different questions.** Permissions tell a cooperating OS which user may perform an operation; **Encryption** *(not yet released)* protects the representation of the bytes using a key. A read-only permission bit is not a cryptographic lock on a removed drive.
 
 ### 2. Allocation: how a long file fits into small blocks
 
@@ -337,7 +339,7 @@ Nor must a network client understand the server’s on-disk format. A machine ca
 - **Parents:** [[Secondary Storage]] — magnetic/flash mechanisms; [[Operating Systems]] — the manager and abstraction layer; [[File Handling]] — the program's open/read/write interface.
 - **Implementation tools:** [[Linked List]], [[Hash Tables]] and **Balanced Trees** *(not yet released)* — chains and indexes beneath the names. [[Binary Trees]] supplies tree vocabulary; directories need not be binary.
 - **Different layer:** [[File Processing and Exception Handling]] — record organisation and application failures, rather than physical allocation.
-- **Protection:** [[Encryption]] and [[Data Security]] — protecting access, content and recoverable copies; **RAID** *(not yet released)* — hardware redundancy with a different failure model.
+- **Protection:** **Encryption** *(not yet released)* and [[Data Security]] — protecting access, content and recoverable copies; **RAID** *(not yet released)* — hardware redundancy with a different failure model.
 - **Meta bridge:** [[Decouple and Recouple]] — names, objects and storage can change independently because the mappings separate them.
 
 ---

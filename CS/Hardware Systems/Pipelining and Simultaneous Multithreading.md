@@ -1,9 +1,10 @@
 ---
 chinese: 流水线与同时多线程 (liúshuǐxiàn yǔ tóngshí duō xiànchéng)
+aliases:
+  - 流水线与同时多线程
 prerequisites:
   - "[[Logic Gates]]"
   - "[[CPU Architecture and the Fetch-Execute Cycle]]"
-  - "[[Dual-Core Craft]]"
 leads_to:
   - "[[The Modern CPU vs the Textbook Model]]"
   - "[[The GPU — From Triangles to Tensors]]"
@@ -39,7 +40,7 @@ A processor's work is the **fetch–execute cycle**: fetch an instruction, decod
 
 - **Pipelining** (流水线) — overlap the *stages* of consecutive instructions, like a laundromat running wash, dry, and fold loads at once. It raises **throughput** (instructions finished per second), not **latency** (time for any one instruction). This is the heart of §15.1.
 - **Simultaneous Multithreading / SMT** (同时多线程; Intel brands it *Hyper-Threading*) — keep two instruction streams alive on one core, so when thread A stalls, thread B's instructions fill the idle units. One physical core pretends to be two logical ones.
-- **The GPU** — emphasise throughput using many arithmetic lanes. Within an execution group, an instruction can act on many data items; different groups can progress independently. The SIMT model is developed in **The GPU — From Triangles to Tensors** *(not yet released)*.
+- **The GPU** — emphasise throughput using many arithmetic lanes. Within an execution group, an instruction can act on many data items; different groups can progress independently. The SIMT model is developed in [[The GPU — From Triangles to Tensors]].
 
 The unifying question across all three: *when clock speed alone is not enough, how do we get more useful work done per tick?*
 
@@ -171,13 +172,13 @@ NVIDIA's **SIMT** model exposes threads, grouped into **32-thread warps**. A war
 
 **Branch divergence** occurs when threads in a group take different paths. Masked execution can leave lanes inactive while another path runs; the cost depends on path lengths, predication and available work. Scheduling another ready warp can hide a memory wait, but cannot shorten the memory access itself.
 
-Sorting networks have a regular communication and comparison pattern that can suit GPU work, but GPUs also run merge sorts and radix sorts. There is no universal “GPU sorting algorithm.” Follow **The GPU — From Triangles to Tensors** *(not yet released)* for the graphics pipeline, memory reuse, matrix units and CPU–GPU cooperation; **Parallel and External Sorting** *(not yet released)* explains the algorithmic choices.
+Sorting networks have a regular communication and comparison pattern that can suit GPU work, but GPUs also run merge sorts and radix sorts. There is no universal “GPU sorting algorithm.” Follow [[The GPU — From Triangles to Tensors]] for the graphics pipeline, memory reuse, matrix units and CPU–GPU cooperation; [[Parallel and External Sorting]] explains the algorithmic choices.
 
 ## Massively parallel processing — divide the world into pieces
 
 A **massively parallel system** uses a very large number of processors to work on parts of a problem concurrently. A common design is a cluster of nodes, each with processors and local memory, joined by a fast interconnect. Nodes exchange messages and synchronise when one stage needs another's results. “Massively parallel” describes scale; Flynn's categories describe instruction and data streams. A distributed simulation commonly uses MIMD, while its individual nodes may also use SIMD accelerators.
 
-**Weather forecasting makes the machinery concrete.** Divide the atmosphere into a grid and give each node a region. Nodes update their regions together, then exchange boundary conditions with neighbouring regions because air crosses the boundaries. More processors can reduce computation time, but communication, synchronisation and the remaining serial work limit the speed-up. A task whose next step depends on the previous result cannot simply be split a thousand ways. **Parallel and External Sorting** *(not yet released)* derives that limit with Amdahl's law.
+**Weather forecasting makes the machinery concrete.** Divide the atmosphere into a grid and give each node a region. Nodes update their regions together, then exchange boundary conditions with neighbouring regions because air crosses the boundaries. More processors can reduce computation time, but communication, synchronisation and the remaining serial work limit the speed-up. A task whose next step depends on the previous result cannot simply be split a thousand ways. [[Parallel and External Sorting]] derives that limit with Amdahl's law.
 
 ## Worked Examples
 
@@ -197,7 +198,7 @@ These are original teaching examples, not past-paper questions.
 - **"Pipelining makes each instruction faster."** No — it raises **throughput**, not latency. Each instruction still walks all $k$ stages (slightly *slower*, even). You finish one per tick; you don't finish any one sooner.
 - **"Hyper-Threading doubles performance / gives twice the cores."** No — SMT shares one core's units; gain is workload-dependent and can be negative. Two *logical* CPUs, one *physical* core.
 - **"A GPU is just a faster CPU."** No — it's a different bet (throughput over latency, SIMD over branches). It is *worse* on one sequential branchy thread; it is most effective when sufficient parallel work and useful data reuse keep its resources busy.
-- **"More cores → proportionally faster."** **Amdahl's law** (→ **Parallel and External Sorting** *(not yet released)*): the serial fraction caps the speed-up no matter how many cores you add.
+- **"More cores → proportionally faster."** **Amdahl's law** (→ [[Parallel and External Sorting]]): the serial fraction caps the speed-up no matter how many cores you add.
 
 ## Exam Notes
 
@@ -214,10 +215,10 @@ The on-syllabus home. For **§15.1** be able to:
 Lighter: the CPU, the **fetch–execute cycle**, and how **cores, cache, and clock speed** affect performance — the foundation section of this card. Pipelining and SMT are beyond 0478, but the cycle and the cores/cache/clock intuition are exactly on it.
 
 ### IB Computer Science — first assessment 2027
-**A1.1.1 and A1.1.5 (SL/HL)** cover CPU components and the fetch–decode–execute cycle. **A1.1.2 (SL/HL)** names GPU architecture, role and uses; **A1.1.3 (HL only)** compares CPU/GPU design and cooperation. **The GPU — From Triangles to Tensors** *(not yet released)* develops those GPU outcomes. Pipeline hazards, out-of-order scheduling and SMT are explanatory enrichment; the guide does not name them as required A1.1 algorithms.
+**A1.1.1 and A1.1.5 (SL/HL)** cover CPU components and the fetch–decode–execute cycle. **A1.1.6 (HL only)** explicitly requires **pipelining in multi-core architectures** (fetch, decode, execute, and write-back stages, plus how cores work independently and in parallel). **A1.1.2 (SL/HL)** names GPU architecture, role and uses; **A1.1.3 (HL only)** compares CPU/GPU design and cooperation. [[The GPU — From Triangles to Tensors]] develops those GPU outcomes. Pipeline hazards, out-of-order scheduling and SMT are explanatory enrichment beyond A1.1.6.
 
 ### AP
-**AP CSP Topic 4.3** requires conceptual sequential, parallel and distributed computing, execution time, speed-up and its limits; **Parallel and External Sorting** *(not yet released)* develops those ideas. Pipeline internals and SMT are beyond that named scope. **AP CSA (Fall 2025 CED)** does not prescribe processor architecture. [AP CSP course description](https://apcentral.collegeboard.org/pdf/ap-computer-science-principles-course-and-exam-description.pdf).
+**AP CSP Topic 4.3** requires conceptual sequential, parallel and distributed computing, execution time, speed-up and its limits; [[Parallel and External Sorting]] develops those ideas. Pipeline internals and SMT are beyond that named scope. **AP CSA (Fall 2025 CED)** does not prescribe processor architecture. [AP CSP course description](https://apcentral.collegeboard.org/pdf/ap-computer-science-principles-course-and-exam-description.pdf).
 
 ### A-Level — OCR and AQA
 **OCR H446 §1.1.1(d)** explicitly requires pipelining; §1.1.2 covers RISC/CISC, GPUs and multicore/parallel systems. Its named requirements do not justify importing the entire Cambridge Flynn list. **AQA 7517 §4.7.3.7** names cores, cache, clock speed, word length and bus widths as performance factors; it does not explicitly prescribe pipelining, SMT or Flynn's four categories. These mechanisms remain useful enrichment. [OCR specification](https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf) · [AQA specification](https://filestore.aqa.org.uk/resources/computing/specifications/AQA-7516-7517-SP-2015.PDF).
@@ -226,10 +227,10 @@ Lighter: the CPU, the **fetch–execute cycle**, and how **cores, cache, and clo
 
 - **Prerequisite:** [[Logic Gates]] — gates build the adders and the ALU; this card pipelines the **datapath** those gates form. The execution stage *is* combinational logic doing arithmetic.
 - **Sibling:** [[CPU Architecture and the Fetch-Execute Cycle]] — the register-transfer mechanism (PC, MAR, MDR, CIR, ACC, buses and instruction sets).
-- **Application / cross-domain:** **Parallel and External Sorting** *(not yet released)* — multi-core and **Amdahl's law** from the algorithm's side; its GPU/bitonic-sort note is this card's SIMD section seen in practice. [[Big-O Notation]] — Amdahl's ceiling is the asymptotic limit of parallel speed-up.
+- **Application / cross-domain:** [[Parallel and External Sorting]] — multi-core and **Amdahl's law** from the algorithm's side; its GPU/bitonic-sort note is this card's SIMD section seen in practice. [[Big-O Notation]] — Amdahl's ceiling is the asymptotic limit of parallel speed-up.
 - **Story:** [[Stories/Dual-Core Craft]] — *why* one fast core does so much, the multicore-wall history (Dennard scaling, Herb Sutter's "free lunch is over"), and the SMT / "Dual-Core Craft" meme in full.
-- **Leads to:** [[Concurrency]] — once many cores/threads share work, coordinating them safely is its own subject. [[Floating-Point Representation]] — the FPU and vector units these pipelines feed.
-- **Extensions:** **The Modern CPU vs the Textbook Model** *(not yet released)* — the exam's spare CU/ALU/registers/buses model vs a real core's many fetch/decode/execution units (the "lone ALU, multiplied"). **The GPU — From Triangles to Tensors** *(not yet released)* — the GPU's invention, its SIMT architecture, and its rise to the engine of modern AI.
+- **Leads to:** **Concurrency** *(not yet released)* — once many cores/threads share work, coordinating them safely is its own subject. [[Floating-Point Representation]] — the FPU and vector units these pipelines feed.
+- **Extensions:** **The Modern CPU vs the Textbook Model** *(not yet released)* — the exam's spare CU/ALU/registers/buses model vs a real core's many fetch/decode/execution units (the "lone ALU, multiplied"). [[The GPU — From Triangles to Tensors]] — the GPU's invention, its SIMT architecture, and its rise to the engine of modern AI.
 - *No exam formula-sheet relevance — this is an architecture/throughput concept, not a formula card.*
 
 ## Beyond Syllabus

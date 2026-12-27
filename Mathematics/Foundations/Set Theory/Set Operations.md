@@ -1,5 +1,7 @@
 ---
 chinese: 集合运算 (jíhé yùnsuàn)
+aliases:
+  - 集合运算
 prerequisites:
   - "[[Set]]"
   - "[[Element]]"
@@ -230,7 +232,7 @@ Students remember "the complement distributes" but forget that $\cup$ and $\cap$
 - **Visual:** [[Venn Diagram]] — every region corresponds to a set expression
 - **Logic:** [[Boolean Algebra]] — $\cup \leftrightarrow$ OR, $\cap \leftrightarrow$ AND, $' \leftrightarrow$ NOT
 - **Probability:** [[Probability Basics]], [[Combined Probability]] — $P(A \cup B) = P(A) + P(B) - P(A \cap B)$
-- **CS bridge:** Python: `A | B` (union), `A & B` (intersection); [[Python Sets]]
+- **CS bridge:** Python: `A | B` (union), `A & B` (intersection); [[User-Defined Data Types|Python Sets]]
 
 ---
 

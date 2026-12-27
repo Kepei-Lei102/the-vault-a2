@@ -5,6 +5,7 @@ aliases:
   - Schrödinger Equation
   - Wavefunction
   - Particle in a Box
+  - 量子态与薛定谔方程
 prerequisites:
   - "[[Wave-Particle Duality]]"
   - "[[Stationary Waves]]"

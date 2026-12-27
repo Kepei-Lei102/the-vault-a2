@@ -1,5 +1,7 @@
 ---
 chinese: 双核星际 (shuānghé xīngjì)
+aliases:
+  - 双核星际
 prerequisites:
   - "[[Object-Oriented Programming]]"
   - "[[Parallel and External Sorting]]"
@@ -29,11 +31,9 @@ This is a story with no human villain — the protagonist is **the simulation it
 
 ## 中文锚点
 
-**双核星际**（shuānghé xīngjì）：《星际争霸》系列的核心模拟（simulation）几乎只跑在**一个线程**上，所以无论你的 CPU 有多少核，它实际上只用得上约两个核（一个算游戏逻辑、一个画面），玩家戏称 *"Dual-Core Craft"*。后期 200/200 大决战时，成千上万单位的运算压垮那唯一的核，帧数暴跌，而其余核心闲着。
+哪怕你花大价钱配了一台十六核顶配电脑，打《星际争霸 II》后期四百个单位同屏大混战时，画面照样会卡成幻灯片——打开任务管理器一看，一颗核心累到满载冒烟，旁边十几个核心却闲得发慌，玩家哭笑不得地管它叫「双核星际」（*Dual-Core Craft*）。暴雪的工程师当然不是不会写多线程，真正捆住他们手脚的是**网络同步**：几千个单位的坐标每帧都走网络同步，带宽根本吃不消，RTS 游戏只能传玩家每秒点下的寥寥几条鼠标指令，让全球每台电脑各自跑一遍一模一样的游戏逻辑（**锁步确定性模拟**）。只要两台电脑在某一帧的计算结果差了一丁点——比如谁先打死谁——整局游戏就会彻底不同步，最后断开连接；而多线程下哪个线程先抢到执行权本来就带随机性，为了守住「逐比特完全一致」这条铁律，最省事的办法就是让整个游戏逻辑都挤在**单线程**这根独木桥上——这简直就是 **Amdahl 定律**在游戏界的活教材。
 
-**为什么只用一个核？** 答案在**网络同步**。RTS 不传输"世界状态"（上千单位的坐标血量太大），只传输每个玩家的**操作指令**（commands）；每台机器跑**完全相同**的模拟，各自重建出一致的世界——这叫**锁步确定性模拟**（deterministic lockstep）。代价是：每台机器必须**逐比特一致**，否则"掉线不同步"（desync）。而保证确定性最便宜的办法，就是**单线程**——多线程的调度顺序本身是不确定的。
-
-这正是 **并行排序** *(not yet released)* 里 **Amdahl 定律**的故事：模拟是那段无法并行的"串行部分"，再多核也救不了它。后来游戏行业用**任务系统**与**ECS**（实体-组件-系统）架构，把能独立的部分拆开并行——*恰好是这座知识库自己的组织方式*。
+---
 
 ## Act I — "Dual-Core Craft"
 
@@ -41,7 +41,7 @@ The original *StarCraft* shipped in 1998, when a fast CPU had exactly one core, 
 
 You feel it at the worst possible moment. A late-game 4v4 with both sides maxed at 200 supply is well over a thousand units, each pathfinding, targeting, and firing every tick. The single simulation core saturates, and the whole game stutters — not because the *graphics* are too heavy, but because the *logic* cannot keep pace. The fourteen idle cores cannot help, and that is the mystery: why, in 2010, would Blizzard ship a flagship game that throws away most of your processor?
 
-![[dual-core-craft-one-core-comic.png|697]]
+![[dual-core-craft-one-core-comic.webp|697]]
 
 The answer is not laziness. It is a contract the genre signed decades earlier, and could not break.
 
@@ -63,9 +63,9 @@ For decades that contract cost nothing, because single cores kept getting faster
 
 In **March 2005**, the C++ architect **Herb Sutter** ended it with an essay titled *"The Free Lunch Is Over."* The physics had run out of room: clock speeds had slammed into a wall near 3–4 GHz, where pushing faster meant melting the chip. The industry pivoted hard — not to *faster* cores, but to *more* of them. From that moment, a single-threaded program was **frozen in time**: it would never run meaningfully faster again, no matter how many cores the future delivered.
 
-![[dual-core-craft-free-lunch-comic.png|697]]
+![[dual-core-craft-free-lunch-comic.webp|697]]
 
-This is exactly **Amdahl's law** from **Parallel and External Sorting** *(not yet released)*. If a fraction of your work is stuck running serially, the speedup from extra cores has a hard ceiling of $1/(\text{serial fraction})$ — and a fraction that *cannot* be parallelized gets *nothing* from more cores. StarCraft's simulation is that serial fraction made flesh: **Amdahl's law wearing a Zerg costume.** The lockstep bargain that once let a 28.8k modem carry an army had become, by 2010, the chain bolting the whole game to a single core while fifteen others looked on.
+This is exactly **Amdahl's law** from [[Parallel and External Sorting]]. If a fraction of your work is stuck running serially, the speedup from extra cores has a hard ceiling of $1/(\text{serial fraction})$ — and a fraction that *cannot* be parallelized gets *nothing* from more cores. StarCraft's simulation is that serial fraction made flesh: **Amdahl's law wearing a Zerg costume.** The lockstep bargain that once let a 28.8k modem carry an army had become, by 2010, the chain bolting the whole game to a single core while fifteen others looked on.
 
 ## Act IV — The slow climb back
 
@@ -82,7 +82,7 @@ Blizzard's own **Overwatch** team put ECS on the AAA map with Timothy Ford's 201
 
 Here is the twist the tidy version hides. The kind of game that needs parallelism *most* — a massive simulation of thousands of mutually-interacting units — is exactly the kind that determinism makes *hardest* to parallelize. And Overwatch, the poster child for the cure, **never actually had StarCraft's disease.** Overwatch is a 6v6 (later 5v5) hero shooter — a few dozen entities, run on an authoritative server with client-side prediction, *not* lockstep. Its ECS payoff was code clarity and clean netcode, not a thousand-units crisis it never faced. It is a different *shape* of game. "Overwatch solved what StarCraft couldn't" is too neat: they were never fighting the same battle.
 
-The honest heir to StarCraft's problem is **Factorio** — a factory-builder whose deterministic-lockstep multiplayer simulates *hundreds of thousands* of belts, machines, and biters in perfect sync. Its developers' public *Friday Facts* devblog is a running lab notebook of this exact fight: they parallelize the genuinely independent subsystems (pollution spread, parts of pathfinding, fluid flow) and keep the core update **serial**, because lockstep forbids the non-deterministic ordering that multithreading invites. That is the **parallel-sort** *(not yet released)* lesson lived out in a shipping game — *parallelize what is independent, accept the serial tail* — and it is why Factorio runs enormous factories on hardware that should not manage them.
+The honest heir to StarCraft's problem is **Factorio** — a factory-builder whose deterministic-lockstep multiplayer simulates *hundreds of thousands* of belts, machines, and biters in perfect sync. Its developers' public *Friday Facts* devblog is a running lab notebook of this exact fight: they parallelize the genuinely independent subsystems (pollution spread, parts of pathfinding, fluid flow) and keep the core update **serial**, because lockstep forbids the non-deterministic ordering that multithreading invites. That is the [[Parallel and External Sorting|parallel-sort]] lesson lived out in a shipping game — *parallelize what is independent, accept the serial tail* — and it is why Factorio runs enormous factories on hardware that should not manage them.
 
 Two more honest edges. **"Dual-Core Craft" is a meme that flatters itself with precision** — SC2 does spin up extra threads for audio and asset streaming — but the load-bearing truth survives: its *simulation* is effectively one thread, and its performance scales with one or two fast cores, not with core *count*. And **ECS was not Overwatch's invention.** Component-based game-object systems go back to the early 2000s — Scott Bilas's *Dungeon Siege* engine (GDC 2002), the Thief/Dark engine, and Adam Martin's blog series that fixed the *"Entity System"* name around 2007. Overwatch *popularized* ECS; it did not originate it — a clean case for [[Stories/Stigler's Law of Eponymy]], where the name attaches to whoever explained it best, not whoever did it first.
 
@@ -96,7 +96,7 @@ Two more honest edges. **"Dual-Core Craft" is a meme that flatters itself with p
 
 ## Where this surfaces in the vault
 
-- **The pedagogical home:** **Parallel and External Sorting** *(not yet released)* — *parallelism changes time, not work, and only when the work is independent.* This Story is that card's thesis dressed in a Zerg costume: the RTS simulation is the canonical **dependent** workload, and Amdahl's law is the verdict.
+- **The pedagogical home:** [[Parallel and External Sorting]] — *parallelism changes time, not work, and only when the work is independent.* This Story is that card's thesis dressed in a Zerg costume: the RTS simulation is the canonical **dependent** workload, and Amdahl's law is the verdict.
 - **The next card it foreshadows:** [[Pipelining and Simultaneous Multithreading]] — *why* a single fast core can do so much (and why ECS's packed arrays feed it so well) is the pipeline-and-SMT story.
 - **The compression insight:** [[Information Theory]] — lockstep ships commands, not state, because the commands are the compressed representation of the world.
 - **The eponymy footnote:** [[Stories/Stigler's Law of Eponymy]] — "Overwatch's ECS" as a textbook case of a pattern named for its popularizer, not its inventor.

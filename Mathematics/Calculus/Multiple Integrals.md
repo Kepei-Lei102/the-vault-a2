@@ -1,5 +1,7 @@
 ---
 chinese: 多重积分 (duōchóng jīfēn)
+aliases:
+  - 多重积分
 prerequisites:
   - "[[Integration]]"
   - "[[Partial Derivatives and the Gradient]]"

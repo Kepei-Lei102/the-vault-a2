@@ -1,5 +1,7 @@
 ---
 chinese: 积分夹逼 (jīfēn jiābī)
+aliases:
+  - 积分夹逼
 prerequisites:
   - "[[Integration]]"
   - "[[Summation of Series]]"

@@ -1,5 +1,7 @@
 ---
 chinese: 疼的地方，未必是坏的地方 (téng de dìfang, wèibì shì huài de dìfang)
+aliases:
+  - 疼的地方，未必是坏的地方
 prerequisites:
   - "[[God Syndrome]]"
   - "[[The Kinetic Chain]]"

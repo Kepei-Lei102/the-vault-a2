@@ -1,5 +1,8 @@
 ---
 chinese: 人工智能 (réngōng zhìnéng)
+aliases:
+  - Machine Learning
+  - 人工智能
 prerequisites:
   - "[[Graphs]]"
   - "[[Ethics and Ownership]]"
@@ -272,7 +275,7 @@ Three outcomes: what AI is (a branch of computer science dealing with the simula
 
 ### IB Computer Science (A4 Machine learning — SL and HL)
 
-**A4.1.1** names deep, reinforcement, supervised, transfer and unsupervised learning and their applications. Parts III–VI develop several of these approaches, but do not provide a transfer-learning treatment. **A4.1.2** compares hardware requirements across deployment scenarios: see **The GPU — From Triangles to Tensors** *(not yet released)* §6 for laptops, GPUs, ASICs/TPUs, FPGAs, edge devices, cloud platforms and HPC, including processing, storage and scalability. The rules-from-data framing is Part I's. A4.3 (HL) goes further into specific models and evaluation; A4.2 (HL) data preprocessing needs separate study. A4.4's ethical considerations are developed in [[Ethics and Ownership]].
+**A4.1.1** names deep, reinforcement, supervised, transfer and unsupervised learning and their applications. Parts III–VI develop several of these approaches, but do not provide a transfer-learning treatment. **A4.1.2** compares hardware requirements across deployment scenarios: see [[The GPU — From Triangles to Tensors]] §6 for laptops, GPUs, ASICs/TPUs, FPGAs, edge devices, cloud platforms and HPC, including processing, storage and scalability. The rules-from-data framing is Part I's. A4.3 (HL) goes further into specific models and evaluation; A4.2 (HL) data preprocessing needs separate study. A4.4's ethical considerations are developed in [[Ethics and Ownership]].
 
 ### Where it is *not* examined
 

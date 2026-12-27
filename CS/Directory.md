@@ -1,11 +1,16 @@
 # The Vault — Computer Science Directory
 
-> **87 cards across 13 bays.** Last landed: [[Version Control]] (2026-10-01) — the `final2.docx` folder taken apart: content-named snapshots, branches as 41-byte pointers, three-way merge and bisect, all checked against real git.
+> **88 cards across 13 bays.** Last landed: [[Concurrency]] (2026-12-07) — threads, processes, races, mutexes, Coffman deadlock, the CPython GIL and cooperative `asyncio`, every failure reproduced and measured in live Python (`concurrency-lab.py`).
 > One line per card: what it teaches and, where settled, which syllabus rows it closes. Open the card for everything else — its frontmatter and Connections section carry the graph of what to read first.
 
 **Reading the bays.** A bay is a run of cards built in order. *Closed* bays cover their syllabus stretch end to end; *open* bays are still growing, and the italic line under each names what comes next (a link that leads nowhere yet is a card still to be written). 💎 marks enrichment beyond every syllabus. Board codes: 0478 = Cambridge IGCSE, 9618 = Cambridge A Level, AP CSA = AP Computer Science A.
 
 See also: [[Mathematics/Directory|Mathematics]] · [[Physics/Directory|Physics]] · [[Stories/Directory|Stories]] · [[Meta/Directory|Meta]].
+
+**Where to start (reading ladders).** Every core card runs in real Python; follow `prerequisites` / `leads_to` or start along these spines:
+- **Bits, Gates & Hardware (`0478` / `9618` AS):** [[Number Bases]] → [[Two's Complement]] → [[Text Encoding]] → [[Compression]] · [[Logic Gates]] → [[Boolean Algebra]] → [[Half-Adder and Full-Adder]] · [[Von Neumann machine]] → [[CPU Architecture and the Fetch-Execute Cycle]] → [[RAM and the Memory Hierarchy]].
+- **Programming, Data Structures & Systems (`9618` / IB CS):** [[Program Design]] → [[Programming Fundamentals]] → [[Arrays]] → [[Stacks and Queues]] → [[Recursion]] → [[Searching]] → [[Sorting]] → [[Linked List]] → [[Binary Trees]] → [[Big-O Notation]] → [[Graphs]].
+- **AP CSA Java & Full-Stack / AI:** [[Java Values and Expressions]] → [[Java Objects, References and Strings]] → [[Java Control Flow]] → [[Java Classes]] → [[Java Arrays and ArrayList]] · [[Relational Databases]] → [[SQL]] · [[Networks]] → [[The Internet and the Web]] · [[Artificial Intelligence]] → [[How a Language Model Works]].
 
 ---
 
@@ -26,7 +31,7 @@ See also: [[Mathematics/Directory|Mathematics]] · [[Physics/Directory|Physics]]
 
 1. **[[Boolean Algebra]]** — the identities proved by law-chain, the duality principle, De Morgan, and simplifying an expression without moving a single truth-table row.
 2. **[[Karnaugh Maps]]** — the truth table redrawn on a Gray-code grid so minimisation becomes "loop the biggest rectangles of 1s"; the map is a torus.
-3. ****Half-Adder and Full-Adder** *(not yet released)*** — a computer does arithmetic by doing logic: Sum = XOR, Carry = the majority function; the ripple-carry chain.
+3. **[[Half-Adder and Full-Adder]]** — a computer does arithmetic by doing logic: Sum = XOR, Carry = the majority function; the ripple-carry chain.
 4. **[[Flip-Flops]]** — memory bought with feedback: why one inverter in a loop oscillates and two remember; the SR and JK flip-flops; the SRAM cell.
 
 ## Algorithms (11 — core arc closed, plus enrichment, the paradigms, the life cycle and A2 file processing)
@@ -38,7 +43,7 @@ See also: [[Mathematics/Directory|Mathematics]] · [[Physics/Directory|Physics]]
 3. **[[Searching]]** — linear vs binary search; why halving means a million items fall in twenty looks; the sorted precondition that sorting pays for.
 4. **[[Sorting]]** — bubble, selection, insertion, merge and quicksort on one shared list, with the $n^2$-vs-$n\log n$ gap made tangible. *0478 §7.16 · 9618 §9.2 · AP CSA §4.15, §4.17*
 5. **[[Big-O Notation]]** — how cost grows with $n$: the class ladder from $O(1)$ to $O(n!)$, the $c, n_0$ definition, reading Big-O off code. *9618 §19.1 · AP CSA §2.12*
-6. ****Parallel and External Sorting** *(not yet released)*** — what sorting becomes with many cores or data too big for RAM: fork–join merge sort, Amdahl's law, the measured overhead crossover. 💎
+6. **[[Parallel and External Sorting]]** — what sorting becomes with many cores or data too big for RAM: fork–join merge sort, Amdahl's law, the measured overhead crossover. 💎
 7. **[[Object-Oriented Programming]]** — the nine syllabus terms built in real Python: data and behaviour bundled, encapsulation as invariants living next to the data, inheritance as is-a, polymorphism as the loop that never asks, containment as has-a; the June 2025 Animal/Parrot/Wolf and Nov 2025 Station/Train Paper 4 questions worked against their schemes; ECS in Beyond as OOP's deliberate inverse — and the vault's own architecture. *9618 §20.1 · AP CSA Unit 3 · IB CS B3*
 8. **[[Program Development Life Cycle and Testing]]** — the cycle from coding onward and the three models (waterfall, iterative, RAD); syntax, run-time and logic errors by who finds them; nine testing methods, the strategy and the plan; normal / abnormal / extreme / boundary data and the six validation checks; trace tables done by hand and by machine; three kinds of maintenance. *0478 §7.1, §7.5–7.8 · 9618 §12.1, §12.3*
 9. **[[File Processing and Exception Handling]]** — records out to a file and back; serial, sequential and random organisation with every operation run on a real file and the scan-vs-seek cost measured; the exception as a message that travels up the call stack, `try`/`except`/`finally`/`raise`, when handling is appropriate and the examiners' close-outside-the-try bug. *9618 §20.2*
@@ -85,7 +90,7 @@ See also: [[Mathematics/Directory|Mathematics]] · [[Physics/Directory|Physics]]
 
 14. ****RAID** *(not yet released)*** — lose a drive and reconstruct its bytes: striping, mirrors, two parity relations, rebuilds and why a mirror has no undo button. 💎
 
-15. ****The GPU — From Triangles to Tensors** *(not yet released)*** — triangles become fragments; SIMT, divergence, memory reuse, tensor cores and CPU–GPU cooperation. *IB A1.1.2–3 · A4.1.2; OCR H446 §1.1.2*
+15. **[[The GPU — From Triangles to Tensors]]** — triangles become fragments; SIMT, divergence, memory reuse, tensor cores and CPU–GPU cooperation. *IB A1.1.2–3 · A4.1.2; OCR H446 §1.1.2*
 16. ****The Modern CPU vs the Textbook Model** *(not yet released)*** — the fetch–execute model as a contract and the out-of-order core as the engine that honours it; branch prediction, dependency chains and the memory wall measured at ×3, ×8 and ×100 on one laptop; a cycle-level simulator of three machines; renaming and in-order commit; what it means for code. *Enrichment · 9618 §4.1 performance factors · IB A1.1*
 17. ****How a Chip Is Made** *(not yet released)*** — the planar process from sand to a stencil eighty layers deep: lithography and its light, the CMOS inverter in cross-section, DRAM and flash cells built the same way, and the Poisson arithmetic of yield that sets what a die costs and why chiplets win.
 
@@ -128,7 +133,7 @@ See also: [[Mathematics/Directory|Mathematics]] · [[Physics/Directory|Physics]]
 *The threat/defence game, and the mechanism under the word "hacking". 0478 §5.3, 9618 §6, IB A2.4 — one real Paper 1 each against its scheme.*
 
 1. **[[Data Security]]** — security/privacy/integrity; every threat as mechanism → aim → property (malware, phishing vs pharming, brute-force, DDoS, social engineering); the defences with the *how*; validation vs verification (valid ≠ true); a crack-time chart; and Beyond, the buffer overflow with the three walls — canary, NX, ASLR — and why a hack-lab turns ASLR off. *0478 §5.3 · 9618 §6.1–6.2 · IB A2.4*
-2. **[[Encryption]]** — symmetric (Caesar → one-time pad → AES, Kerckhoffs) and asymmetric (Diffie–Hellman, RSA with $p=61,\ q=53$ walked and run, Euler's theorem, the factoring trapdoor); the two key directions and the who-holds-which-key table across HTTPS, mail, Signal, SSH, passkeys, updates, U 盾, wallets; hash-then-sign, certificates and CAs, TLS in five lines; key sizes, factoring records, QKD vs Shor and post-quantum; six real 9618 P3 / 0478 P1 questions. *9618 §17.1 · 0478 §2.3 · IB A2.4*
+2. ****Encryption** *(not yet released)*** — symmetric (Caesar → one-time pad → AES, Kerckhoffs) and asymmetric (Diffie–Hellman, RSA with $p=61,\ q=53$ walked and run, Euler's theorem, the factoring trapdoor); the two key directions and the who-holds-which-key table across HTTPS, mail, Signal, SSH, passkeys, updates, U 盾, wallets; hash-then-sign, certificates and CAs, TLS in five lines; key sizes, factoring records, QKD vs Shor and post-quantum; six real 9618 P3 / 0478 P1 questions. *9618 §17.1 · 0478 §2.3 · IB A2.4*
 
 3. **[[Ethics and Ownership]]** — the three layers of obligation (law, code, judgement); the BCS four duties with IEEE and ACM beside them; Horizon, Dieselgate, MCAS as the exam's small scenarios at scale; copyright as a right not a lock; the licence spectrum (FSF, OSI, shareware, commercial, and freeware kept out); AI's applications and impact, with the proxy-variable bias run live. *9618 §7.1 · AP CSA 3.2, 4.1 · IB A4.4*
 
@@ -155,9 +160,9 @@ See also: [[Mathematics/Directory|Mathematics]] · [[Physics/Directory|Physics]]
 *0478 Sections 2 and 5, with encryption and cyber security in the Security bay; 9618 Sections 2 and 14. The core run is complete.*
 
 1. **[[Error Detection and Correction]]** — validation, verification and correction at three prices: parity and its honest limit, the parity block, checksums, check digits, the echo check. *0478 §2.2*
-2. **[[Networks]]** — why a protocol, the four-layer TCP/IP stack with encapsulation counted, packets and packet switching animated, circuit switching weighed, serial/parallel/duplex and USB, latency measured from Chengdu. *9618 §14 closed · 0478 §2.1 · IB A2.1–A2.3*
+2. ****Networks** *(not yet released)*** — why a protocol, the four-layer TCP/IP stack with encapsulation counted, packets and packet switching animated, circuit switching weighed, serial/parallel/duplex and USB, latency measured from Chengdu. *9618 §14 closed · 0478 §2.1 · IB A2.1–A2.3*
 
-3. **[[The Internet and the Web]]** — the internet is not the web: URL anatomy, the DNS chain sent by hand and animated, HTTP vs HTTPS with a certificate read live, session and persistent cookies fetched from a real site, MAC/IPv4/IPv6, the router, LAN topologies with a packet's path, client-server vs P2P, cloud, bit streaming. *0478 §3.4 + §5.1 · 9618 §2.1 · IB A2.2*
+3. ****The Internet and the Web** *(not yet released)*** — the internet is not the web: URL anatomy, the DNS chain sent by hand and animated, HTTP vs HTTPS with a certificate read live, session and persistent cookies fetched from a real site, MAC/IPv4/IPv6, the router, LAN topologies with a packet's path, client-server vs P2P, cloud, bit streaming. *0478 §3.4 + §5.1 · 9618 §2.1 · IB A2.2*
 
 4. ****Digital Currency and Blockchain** *(not yet released)*** — double spending makes ordering necessary; hashes reveal edits, signatures authorise spending, consensus chooses a history; three real Paper 1 questions and an offline ledger with a separate real-signature experiment. *0478 §5.2 · IB A2.1.2/A2.2.3 applications*
 
@@ -171,15 +176,16 @@ See also: [[Mathematics/Directory|Mathematics]] · [[Physics/Directory|Physics]]
 4. ****Java Classes** *(not yet released)*** — a `BankAccount` written section by section: design as abstraction, `private` fields and `public` methods, constructors and default values (a 4K Manim clip of one `new`), accessors and mutators and where `return` goes, objects as parameters and privacy per class, `this` and the `size = size` trap, `static` and `final`, the three scopes and least scope.
 5. ****Java Arrays and ArrayList** *(not yet released)*** — arrays with defaults, `length` and the enhanced for loop's copy; the standard algorithms; reading a text file with `File`, `Scanner` and `split`; wrapper classes and boxing; `ArrayList` and its six methods, the shift after `add` and `remove`, and removing while traversing (a 4K clip of the skipped element); 2D arrays as arrays of rows; the searches and sorts in Java, traced.
 
-## Software Engineering (2 — opened 2026-09-22)
+## Software Engineering (3 — opened 2026-09-22)
 
 1. ****Anatomy of a Tech Stack** *(not yet released)*** — script versus system: a complete stack in one Python file (page, JSON API, SQLite behind a cache) restarted, timed and loaded; the request's journey with the clock running (4K Manim), the three tiers and the state line that decides what can be copied, the listen backlog that refused half the requests, cloud tiers and deployment; 9618 §2.1, 0478 §3.3/§5.1 and IB A1.1.9/A2.2 quoted.
 2. ****Version Control** *(not yet released)*** 💎 — the `final2.docx` folder as a bad version control system; blobs, trees and commits named by SHA-1, written from scratch and accepted by real git; 5000 copies against 349 objects; branches as 41-byte pointers (4K Manim); three-way merge through the merge base, matching `git merge-file` 400 of 400; bisect in $\log_2 n$ tests, measured to 4096 commits; a short history from SCCS to April 2005.
+3. ****Concurrency** *(not yet released)*** — threads vs processes vs coroutines, TOCTOU and lost-update races, mutexes, Coffman's four deadlock conditions broken by canonical lock ordering, the CPython GIL (CPU vs I/O measured at $1.09\times$ vs $3.18\times$ and $19.4\times$), and cooperative `asyncio` ($196\times$ on one thread and the blocking-call stall), all reproduced in `concurrency-lab.py`. *IB A1.3.5 (HL), B2.3.1, A3.1.1/A3.4 · 💎 for Cambridge/AP*
 
 ## Enrichment directions
 
 - **Hardware** — **How a Chip Is Made** *(not yet released)*, **The Modern CPU vs the Textbook Model** *(not yet released)*.
-- **Software engineering** — **Version Control** *(not yet released)* delivered; APIs and deployment are taught inside **Anatomy of a Tech Stack** *(not yet released)*; [[Concurrency]] next.
+- **Software engineering** — **Anatomy of a Tech Stack** *(not yet released)*, **Version Control** *(not yet released)*, and **Concurrency** *(not yet released)* delivered.
 
 ---
 

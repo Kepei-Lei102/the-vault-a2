@@ -1,5 +1,7 @@
 ---
 chinese: 布尔代数
+aliases:
+  - 布尔代数
 prerequisites:
   - "[[Logic Gates]]"
   - "[[Logic]]"
@@ -241,7 +243,7 @@ A **canonical** form lists every variable in every term (each term is a *minterm
 
 ### Cambridge 9618 (A Level), §15.2 Boolean Algebra and Logic Circuits
 
-"Show understanding of Boolean algebra": "Understand De Morgan's laws"; "Perform Boolean algebra using De Morgan's laws"; "Simplify a logic circuit/expression using Boolean algebra". The same row asks for truth tables of circuits "including half adders and full adders" (**Half-Adder and Full-Adder** *(not yet released)*), SR and JK flip-flops ([[Flip-Flops]]) and Karnaugh maps ([[Karnaugh Maps]]). An exam question gives an expression or a circuit and asks for a step-by-step simplification, or asks whether two circuits are equivalent; the identities must be applied by name.
+"Show understanding of Boolean algebra": "Understand De Morgan's laws"; "Perform Boolean algebra using De Morgan's laws"; "Simplify a logic circuit/expression using Boolean algebra". The same row asks for truth tables of circuits "including half adders and full adders" ([[Half-Adder and Full-Adder]]), SR and JK flip-flops ([[Flip-Flops]]) and Karnaugh maps ([[Karnaugh Maps]]). An exam question gives an expression or a circuit and asks for a step-by-step simplification, or asks whether two circuits are equivalent; the identities must be applied by name.
 
 ### Cambridge 0478 (IGCSE), §10 Boolean logic
 
@@ -265,7 +267,7 @@ AP Computer Science A examines no circuits; the AP Computer Science Principles d
 
 - **Parent:** [[Logic Gates]] — the gates (AND/OR/NOT/NAND/NOR/XOR) whose expressions this algebra transforms; the algebra here pays off the *minimisation* debt Logic Gates leaves open after DNF.
 - **Foundations:** [[Logic]] — propositional logic; the single treatment proving De Morgan is *the same law* across logic, sets, and circuits. [[Set Operations]] (with [[Union]], [[Intersection]], [[Complement]]) — the isomorphic algebra of sets; $\cap \leftrightarrow \cdot$, $\cup \leftrightarrow +$, ${}' \leftrightarrow \overline{\phantom{A}}$.
-- **Leads to:** [[Karnaugh Maps]] — the *systematic* visual minimiser these laws justify; the workhorse of §15.2. **Half-Adder and Full-Adder** *(not yet released)* — arithmetic circuits designed and simplified with exactly these identities.
+- **Leads to:** [[Karnaugh Maps]] — the *systematic* visual minimiser these laws justify; the workhorse of §15.2. [[Half-Adder and Full-Adder]] — arithmetic circuits designed and simplified with exactly these identities.
 - **Application in code:** [[Bitwise Operations]] — the same laws applied to every bit of a word at once; and everyday `if`-condition rewriting (De Morgan in software).
 - **Depth / honest edge:** [[P vs NP]] — exact minimisation of a general Boolean function is NP-hard, which is *why* we teach maps and cleverness rather than a magic formula.
 - **History:** [[Stories/The Boolean-to-Silicon Bridge]] — Boole (1854) → Shannon (1937) → silicon; how a book of logic became the design language of computers.

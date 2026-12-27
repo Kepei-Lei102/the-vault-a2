@@ -1,5 +1,7 @@
 ---
 chinese: 数组 (shùzǔ)
+aliases:
+  - 数组
 prerequisites:
   - "[[Programming Fundamentals]]"
   - "[[RAM and the Memory Hierarchy]]"
@@ -386,7 +388,7 @@ Arrays sit in **B2.2 data structures** alongside lists. IB emphasises *choosing*
 
 ### Where this is *not* examined
 
-Neither Cambridge board examines memory addresses, cache behaviour, or the amortised cost of a growing list — the address formula here is the *explanation*, not a mark scheme. Multi-dimensional arrays beyond 2D appear on none of the four boards. Records are 9618-only; dynamic arrays are AP-only.
+Neither Cambridge board examines memory addresses, cache behaviour, or the amortised cost of a growing list — the address formula here is the *explanation*, not a mark scheme. Multi-dimensional arrays beyond 2D appear on none of the four boards. Records are 9618-only; dynamic arrays/lists (`ArrayList`) are AP and IB only (absent from both Cambridge boards).
 
 > [!info] Beyond syllabus — the array is the substrate of numerical computing
 > Everything above scales up unchanged into the tooling behind modern science and machine learning. A **tensor** is an array with more indices; a NumPy array or a PyTorch tensor is one contiguous block plus a small table of *strides* — literally the multipliers in the address formula, stored so the same block can be read as a matrix, its transpose, or a slice, with **no data copied at all**. Transposing a large matrix in NumPy costs nothing because it just swaps two numbers in that table. And a GPU is, in the most useful one-line description, a machine built to apply the same operation to every element of an enormous array at once — which is only possible because "every element" is uniform, evenly spaced and computable-by-index. The three restrictions that looked like limitations at IGCSE are the exact reason the hardware can be built.

@@ -1,5 +1,7 @@
 ---
 chinese: 自动化系统与机器人 (zìdònghuà xìtǒng yǔ jīqìrén)
+aliases:
+  - 自动化系统与机器人
 prerequisites:
   - "[[Sensors and Control Systems]]"
   - "[[Embedded Systems]]"
@@ -249,7 +251,7 @@ What the papers do with it, checked across every sitting from June 2023 to June 
 
 - **Builds on:** [[Sensors and Control Systems]] — the sensor table, the ADC, monitoring against control, feedback, hysteresis and PID, all assumed here and not retold; [[Embedded Systems]] — the microprocessor in the ring is an embedded computer, with the same "single function, dedicated hardware" test the exam runs on the smart speaker; [[Input and Output Devices]] — the boundary between a sensor and an input device, and between an actuator and an output device.
 - **Extends into:** [[Artificial Intelligence]] — the closing part of nearly every robotics question: what changes when the program can change itself; [[Ethics and Ownership]] — jobs, deskilling and who is accountable when the automated system fails.
-- **Sibling:** [[Interrupt Handling]] — the factory robot's interrupts (a hardware fault, an emergency stop, a low battery) in the June 2025 question; [[Networks]] and [[Error Detection and Correction]] — the surgical robot's disadvantage is a network's disadvantage, and the March 2024 tractor's data went home under an echo check.
+- **Sibling:** [[Interrupt Handling]] — the factory robot's interrupts (a hardware fault, an emergency stop, a low battery) in the June 2025 question; **Networks** *(not yet released)* and [[Error Detection and Correction]] — the surgical robot's disadvantage is a network's disadvantage, and the March 2024 tractor's data went home under an echo check.
 - **Physics bridge:** the actuator is a motor, and the motor is [[Lorentz Force]] machinery; the drone's hover is the PID loop of [[Sensors and Control Systems]] run on the accelerometer's report of [[Newton's Laws of Motion]].
 - **Meta:** [[You Are a Reinforcement Learner]] — the environment scores the action and the score reshapes the next; an automated system is the same ring with the rules fixed, a learning robot is the ring with the rules adjustable.
 

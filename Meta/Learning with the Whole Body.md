@@ -1,5 +1,7 @@
 ---
 chinese: 用整个身体学习 (yòng zhěnggè shēntǐ xuéxí)
+aliases:
+  - 用整个身体学习
 prerequisites:
   - "[[The Feynman Technique]]"
   - "[[Humans Are Story Animals]]"

@@ -1,5 +1,7 @@
 ---
 chinese: 补集 (bǔjí)
+aliases:
+  - 补集
 prerequisites:
   - "[[Set]]"
   - "[[Element]]"

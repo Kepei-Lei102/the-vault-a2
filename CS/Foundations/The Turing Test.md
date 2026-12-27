@@ -1,9 +1,10 @@
 ---
 chinese: 图灵测试 (Túlíng cèshì)
+aliases:
+  - 图灵测试
 prerequisites:
   - "[[Turing Machine]]"
   - "[[Artificial Intelligence]]"
-  - "[[The Perceptron and Move 78]]"
 leads_to: []
 tags:
   - subject/computer-science

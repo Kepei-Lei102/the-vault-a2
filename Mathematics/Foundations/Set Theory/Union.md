@@ -1,5 +1,7 @@
 ---
 chinese: 并集 (bìngjí)
+aliases:
+  - 并集
 prerequisites:
   - "[[Set]]"
   - "[[Element]]"

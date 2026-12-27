@@ -1,10 +1,10 @@
 ---
 chinese: 费曼学习法 (Fèimàn xuéxí fǎ)
+aliases:
+  - 费曼学习法
 prerequisites:
   - "[[Von Neumann machine]]"
   - "[[Chain of Thought]]"
-  - "[[The True IO Bound]]"
-  - "[[Compression Is Intelligence]]"
 leads_to:
   - "[[Learning with the Whole Body]]"
   - "[[The Love of Wisdom]]"

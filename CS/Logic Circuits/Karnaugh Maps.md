@@ -1,5 +1,7 @@
 ---
 chinese: 卡诺图
+aliases:
+  - 卡诺图
 prerequisites:
   - "[[Boolean Algebra]]"
   - "[[Logic Gates]]"
@@ -179,7 +181,7 @@ Cambridge 0478 stops at gates and truth tables drawn "without simplification". A
 - **Parent:** [[Boolean Algebra]] — the K-map is its adjacency law $XY+X\overline{Y}=X$ made visual; the map *finds* the simplification, the algebra *justifies* why the loop is legal.
 - **Foundation:** [[Logic Gates]] — a minimal SOP is a two-level AND–OR circuit of gates; the majority function here is the one Logic Gates built by DNF.
 - **Ordering:** [[Gray Code]] — the reflected-binary sequence ($00,01,11,10$) that makes each step a one-variable move; the reason the axes are labelled the way they are.
-- **Leads to:** **Half-Adder and Full-Adder** *(not yet released)* — the sum and carry outputs are Boolean functions you design and minimise with exactly this method; [[Flip-Flops]] — sequential design reduces each flip-flop's next-state logic with K-maps.
+- **Leads to:** [[Half-Adder and Full-Adder]] — the sum and carry outputs are Boolean functions you design and minimise with exactly this method; [[Flip-Flops]] — sequential design reduces each flip-flop's next-state logic with K-maps.
 - **Depth / honest edge:** [[P vs NP]] — exact minimisation (selecting prime implicants) is NP-hard, which is why the eye-method has a ceiling and machines use heuristics.
 - **History:** [[Stories/The Boolean-to-Silicon Bridge]] — Boole → Shannon → the circuit-design era the K-map belongs to.
 

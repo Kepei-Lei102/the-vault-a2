@@ -1,13 +1,14 @@
 ---
 chinese: 编程范式 (biānchéng fànshì)
+aliases:
+  - Declarative Programming
+  - 编程范式
 prerequisites:
   - "[[Assembly Language]]"
   - "[[Object-Oriented Programming]]"
   - "[[SQL]]"
   - "[[Program Design]]"
-leads_to:
-  - "[[Compilers and Interpreters]]"
-  - "[[Recursion]]"
+leads_to: []
 tags:
   - subject/computer-science
   - domain/programming
@@ -208,7 +209,7 @@ Students, subjects, `choice1` and `choice2`. *(a) Anthony is a student who would
 may_choose_subject(N, S) IF student(N) AND subject(S) AND NOT choice1(N, S).
 ```
 
-*(Four marks; the scheme's second example answer puts `NOT choice1(N, S)` first, so the order of the conditions is free, which is itself a lesson about the paradigm: the engine, not you, decides the order.)*
+*(Four marks; the mark scheme's second example answer puts `NOT choice1(N, S)` first because logical conjunction is order-free on paper — though in real Prolog's left-to-right negation-as-failure, `student(N)` and `subject(S)` must come first to bind `N` and `S` before `NOT` runs on an unbound query.)*
 
 ### Example 6 — facts with three predicates, and a goal with two (Cambridge 9618, June 2022 Paper 31, Q2)
 
@@ -261,7 +262,7 @@ It has the same loops, inside methods. The paradigm changes where the *how* live
 
 ### Cambridge 9618 (§20.1 Programming Paradigms — Paper 3, with Paper 4 for the OOP code)
 
-The outcome: understand what a paradigm is, and the characteristics of four. **Low-level**: write code using the five addressing modes (immediate, direct, indirect, indexed, relative), on top of the AS assembly material in [[Assembly Language]]. **Imperative (procedural)**: assumed from §11.3, variables, constructs, procedures and functions. **Object-oriented**: the terminology (objects, properties/attributes, methods, classes, inheritance, polymorphism, containment/aggregation, encapsulation, getters, setters, instances), designing classes for a problem, and writing OOP code, all in [[Object-Oriented Programming]] and examined as code in Paper 4. **Declarative**: write facts and rules from supplied information, and write goals that facts and rules can satisfy. Paper 3 sets the declarative question nearly every series, in the six-to-nine-mark shape of Examples 4–7: add clauses (one mark each), read the result of a goal (one), write a rule with three conditions and NOT (four). It sets the describe-and-identify shapes of Examples 1–3 less often. The examiners' two standing notes: answers "must use correct declarative language syntax", and "candidates need to have practical experience of programming", which is what the card's engine is for. With this card the 9618 topic map has no red and no yellow rows.
+The outcome: understand what a paradigm is, and the characteristics of four. **Low-level**: write code using the five addressing modes (immediate, direct, indirect, indexed, relative), on top of the AS assembly material in [[Assembly Language]]. **Imperative (procedural)**: assumed from §11.3, variables, constructs, procedures and functions. **Object-oriented**: the terminology (objects, properties/attributes, methods, classes, inheritance, polymorphism, containment/aggregation, encapsulation, getters, setters, instances), designing classes for a problem, and writing OOP code, all in [[Object-Oriented Programming]] and examined as code in Paper 4. **Declarative**: write facts and rules from supplied information, and write goals that facts and rules can satisfy. Paper 3 sets the declarative question nearly every series, in the six-to-nine-mark shape of Examples 4–7: add clauses (one mark each), read the result of a goal (one), write a rule with three conditions and NOT (four). It sets the describe-and-identify shapes of Examples 1–3 less often. The examiners' two standing notes: answers "must use correct declarative language syntax", and "candidates need to have practical experience of programming", which is what the supplied Prolog engine is for.
 
 ### Where it is *not* examined
 

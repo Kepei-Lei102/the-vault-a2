@@ -1,10 +1,10 @@
 ---
 chinese: 伦理与所有权 (lúnlǐ yǔ suǒyǒuquán)
+aliases:
+  - 伦理与所有权
 prerequisites:
   - "[[Data Security]]"
   - "[[Program Development Life Cycle and Testing]]"
-  - "[[Learning as Verification]]"
-  - "[[Stats Lies Hall of Fame]]"
   - "[[Automated Systems and Robotics]]"
 leads_to:
   - "[[Data Protection and Privacy]]"
@@ -102,7 +102,7 @@ Read the three side by side and the same skeleton shows through: **the public be
 
 The syllabus asks for *the impact of acting ethically or unethically for a given situation*, and the exam's situations are small: a developer unfamiliar with the IDE, a tester who finds a bug in code already signed off, a manager and her team. The right answers are small too — say so, ask for training, report the fault — and the reason they matter is that the same choice, scaled up, produced the following.
 
-![[ethics-horizon-comic.png|640]]
+![[ethics-horizon-comic.webp|640]]
 
 **The Post Office Horizon scandal (UK, 1999–2024).** Horizon was the accounting system installed in every British sub-post office. It contained bugs that created phantom shortfalls in branch accounts. Rather than doubt the software, the Post Office prosecuted the sub-postmasters — more than **900** of them between 1999 and 2015 — for theft and false accounting; people were bankrupted, imprisoned, and several took their own lives. Engineers at the supplier knew of the bugs; internal knowledge of remote access to branch accounts was not disclosed in court. The convictions began to be overturned in 2021 after a group of sub-postmasters won a civil case in 2019, and in 2024 Parliament passed an Act quashing them wholesale. Every layer failed: the law took two decades, the company's incentive was to defend its system, and the people who knew the software was unreliable did not say so where it counted. *Duty to the public interest; honesty about what the software does.*
 
@@ -233,7 +233,7 @@ They are answered from the codes. "Explain why he acted unethically" wants *whic
 - **Five learning outcomes:** the need for and purpose of ethics as a computing professional, *including the importance of joining a professional ethical body — BCS and IEEE are named*; the need to act ethically and the impact of acting ethically or unethically *in a given situation*; the need for copyright legislation; the types of software licence — *Free Software Foundation, Open Source Initiative, shareware, commercial* — and justifying one for a situation; and AI — its social, economic and environmental impact, and its applications.
 - **The recurring questions, with their schemes' shapes:** *benefits of joining a professional body* (written guidelines to follow, so standards are known and you need not decide alone; recognition of competence to clients; help and legal support; training to keep skills current — November 2021, November 2023, June 2025); *why act ethically towards colleagues / the public* (colleagues: fairness, credit, accept and offer critique, help and train; public: health, safety and welfare, honest claims about the software, security of their data — June 2021, November 2024); *why did X act unethically* (name the duty breached: product, client, profession — November 2021); *identify and justify a licence for a scenario* (November 2024's modifiable, paid-maintenance program → open source; June 2025's safety-critical reader → commercial, and *why open source would be unsuitable*, with the consequence spelled out); *complete the licence table* (June 2026: shareware, commercial, open source from one-line descriptions); *reasons to copyright* (ownership recognised, legal consequences for copying, competition restricted); *how AI is used* and *social benefits* in a described program (June 2025).
 - **Examiners' recurring notes:** freeware confused with free software (2022, 2023); shareware taken to mean shared source (2023); copyright described as "using without permission" (2021) or as preventing copying (2025); benefits of a licence given when its *features* were asked (2025); professional bodies confused with employers (2021); two answers that are the same point reworded (2021); "not in a professional body therefore malicious code" (2025).
-- The AI *application* and *impact* outcomes are new to the 2027–29 syllabus as §7.1 content; the graph-search and machine-learning mechanics of AI are §18.1, in [[Graphs]] and [[Artificial Intelligence]].
+- §7.1 covers AI *applications* and *impacts* (retained unchanged in the 2027–29 syllabus from the 2021 specification); the graph-search and machine-learning mechanics of AI are §18.1, in [[Graphs]] and [[Artificial Intelligence]].
 
 ### AP Computer Science A (Units 3.2 and 4.1)
 
@@ -241,7 +241,7 @@ They are answered from the codes. "Explain why he acted unethically" wants *whic
 
 ### IB Computer Science
 
-- **A4.4 Ethical considerations** sits inside the machine-learning topic: bias, transparency, accountability and data provenance in trained systems — Part VI here; the ML mechanics themselves await [[Artificial Intelligence]].
+- **A4.4 Ethical considerations** sits inside the machine-learning topic: **A4.4.1** covers accountability, algorithmic fairness, training-data bias, transparency, consent, privacy, security, societal and environmental impact (plus misinformation and online harassment in online communication), and **A4.4.2** covers continually reassessing ethical guidelines as emerging technologies integrate into daily life — Part VI here; the ML mechanics live in [[Artificial Intelligence]].
 
 ### Where it is *not* examined
 
@@ -263,14 +263,14 @@ The ACM code's principle 1.2 (*avoid harm*) says that when harm is caused by a s
 Stallman numbered the freedoms 0 to 3 — freedom 0 is to run the program — because freedom 0 was added after the other three were written, and he would not renumber. It is the most on-brand fact in the history of licensing.
 
 ### Patents versus copyright, for software
-Copyright protects expression; a patent protects an invention, for twenty years, after examination. Whether algorithms are patentable differs by country: the US allows software patents broadly, Europe only where there is a "technical effect". The RSA algorithm was patented in 1983 and the patent's expiry in 2000 is part of why [[Encryption]] is free to use today.
+Copyright protects expression; a patent protects an invention, for twenty years, after examination. Whether algorithms are patentable differs by country: the US allows software patents broadly, Europe only where there is a "technical effect". The RSA algorithm was patented in 1983 and the patent's expiry in 2000 is part of why **Encryption** *(not yet released)* is free to use today.
 
 ### Alignment, and the ethics of systems that set their own goals
 A classifier that learns a proxy is the smallest instance of a general problem: an optimiser pursues the objective it was given, not the one you meant. The delivery timer, the recruiting model and the emissions controller are all cases of a system doing exactly what it was told. The research field that studies this for powerful models is called *alignment*, and its founding observation is this card's Part VI at scale.
 
 ## Sources
 
-- Cambridge International AS & A Level Computer Science 9618, syllabus for 2027–2029, §7.1 (p. 24); 9618 Paper 1 questions and mark schemes: June 2021/12 Q2, November 2021/11 Q4, November 2023/13 Q6, November 2024/12 Q5, June 2025/12 Q3, June 2026/11; examiners' reports 2021–2025.
+- Cambridge International AS & A Level Computer Science 9618, syllabus for 2027–2029, §7.1 (p. 25); 9618 Paper 1 questions and mark schemes: June 2021/12 Q2, November 2021/11 Q4, November 2023/13 Q6, November 2024/12 Q5, June 2025/12 Q3, June 2026/11; examiners' reports 2021–2025.
 - BCS Code of Conduct (2022 revision); IEEE Code of Ethics (2020); ACM Code of Ethics and Professional Conduct (2018); Free Software Foundation, *What is Free Software?*; Open Source Initiative, *The Open Source Definition*.
 - Post Office Horizon IT Inquiry (2021–); *Bates v Post Office Ltd* [2019] EWHC 3408; Post Office (Horizon System) Offences Act 2024. US Department of Justice, *United States v. James Liang* (2017). US House Committee on Transportation, *Final Report on the Boeing 737 MAX* (2020).
 - J. Dastin, "Amazon scraps secret AI recruiting tool that showed bias against women", Reuters (2018); J. Angwin et al., "Machine Bias", ProPublica (2016). 人物, 《外卖骑手，困在系统里》(2020). 中华人民共和国个人信息保护法 (2021), 第二十四条.

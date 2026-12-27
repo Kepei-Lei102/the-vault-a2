@@ -1,5 +1,7 @@
 ---
 chinese: P 与 NP 问题 (P yǔ NP wèntí)
+aliases:
+  - P 与 NP 问题
 prerequisites:
   - "[[Four Colour Theorem]]"
   - "[[Turing Machine]]"

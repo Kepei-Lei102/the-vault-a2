@@ -1,5 +1,7 @@
 ---
 chinese: 触发器
+aliases:
+  - 触发器
 prerequisites:
   - "[[Logic Gates]]"
   - "[[Boolean Algebra]]"
@@ -30,7 +32,7 @@ tags:
 
 ## Definition
 
-Everything built from [[Logic Gates]] so far — De Morgan rewrites, Karnaugh-minimised alarms, the **full adder** *(not yet released)* — is **combinational logic** (组合逻辑): the outputs are a pure Boolean function of the current inputs. Same inputs, same outputs, always; the truth table is the entire story, and the circuit has no memory of anything.
+Everything built from [[Logic Gates]] so far — De Morgan rewrites, Karnaugh-minimised alarms, the [[Half-Adder and Full-Adder|full adder]] — is **combinational logic** (组合逻辑): the outputs are a pure Boolean function of the current inputs. Same inputs, same outputs, always; the truth table is the entire story, and the circuit has no memory of anything.
 
 A **flip-flop** is the simplest circuit that breaks this rule. It has **two stable states**, it stays in whichever state it was last put, and its inputs are used not to *compute* the output but to *change the state*. It is **sequential logic** (时序逻辑): the output depends on the history of the inputs, not just their present values. One flip-flop stores exactly **one bit**.
 
@@ -202,7 +204,7 @@ Explicitly includes the logic associated with **D-type flip-flops**, alongside h
 ## Connections
 
 - **Parent:** [[Logic Gates]] — the NOR and NAND being cross-coupled, and the warning planted there that gates alone are *stateless*; the flip-flop is the promised circuit that remembers.
-- **The other half of §15.2:** **Half-Adder and Full-Adder** *(not yet released)* — adders compute, flip-flops remember; a processor is the two glued together under one clock. [[Boolean Algebra]] and [[Karnaugh Maps]] — a flip-flop's next-state logic is a Boolean function you design and minimise with exactly those tools.
+- **The other half of §15.2:** [[Half-Adder and Full-Adder]] — adders compute, flip-flops remember; a processor is the two glued together under one clock. [[Boolean Algebra]] and [[Karnaugh Maps]] — a flip-flop's next-state logic is a Boolean function you design and minimise with exactly those tools.
 - **The bridge cashed:** [[RAM and the Memory Hierarchy]] — the SRAM cell's cross-coupled inverter loop *is* the bistable core above; no refresh needed, volatile all the same. [[CPU Architecture and the Fetch-Execute Cycle]] — registers are flip-flop rows, and the clock that steps them is the machine's heartbeat.
 - **The self-reference thread:** [[Stories/Russell's Paradox in the Post]] — the odd loop ($Q = \overline{Q}$) has no Boolean fixed point; the cross-coupled even loop permits two. The analogy concerns logical consistency, not a prediction of analogue circuit dynamics.
 - **Counting:** [[Number Bases]] — a chain of toggling flip-flops counts in binary, each stage carrying one power of 2.

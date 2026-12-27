@@ -1,5 +1,7 @@
 ---
 chinese: 操作系统 (cāozuò xìtǒng)
+aliases:
+  - 操作系统
 prerequisites:
   - "[[Interrupt Handling]]"
   - "[[CPU Architecture and the Fetch-Execute Cycle]]"
@@ -14,6 +16,7 @@ leads_to:
   - "[[Data Security]]"
   - "[[Networks]]"
   - "[[Memory Allocation and the Heap]]"
+  - "[[Concurrency]]"
 tags:
   - subject/computer-science
   - domain/systems-software

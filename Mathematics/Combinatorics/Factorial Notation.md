@@ -1,5 +1,7 @@
 ---
 chinese: 阶乘 (jiēchéng)
+aliases:
+  - 阶乘
 prerequisites: []
 leads_to:
   - "[[Permutations and Combinations]]"

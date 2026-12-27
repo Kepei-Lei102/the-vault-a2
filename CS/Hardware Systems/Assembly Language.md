@@ -1,5 +1,7 @@
 ---
 chinese: 汇编语言 (huìbiān yǔyán)
+aliases:
+  - 汇编语言
 prerequisites:
   - "[[CPU Architecture and the Fetch-Execute Cycle]]"
   - "[[Number Bases]]"
@@ -117,7 +119,7 @@ Three rows, one addition, and the discipline that matters: **a cell keeps its va
 
 ## Worked trace 2 — the loop, where marks are won and lost
 
-> *Trace the program and state the output. `NUM` is cell 200 holding 3; `COUNT` is cell 201.*
+> *Trace the program. `NUM` is cell 200 holding 3; `COUNT` is cell 201.*
 > ```
 >        LDM  #0        ; ACC ← 0
 >        STO  201       ; COUNT ← 0
@@ -127,7 +129,7 @@ Three rows, one addition, and the discipline that matters: **a cell keeps its va
 >        LDD  201
 >        CMP  200       ; compare COUNT with NUM (3)
 >        JPN  LOOP      ; not equal? go round again
->        OUT            ; (with 51 in ACC this prints '3')
+>        OUT            ; outputs ASCII char of ACC (ACC holds 3; ADD #48 first to print '3' = ASCII 51)
 >        END
 > ```
 
@@ -180,19 +182,19 @@ The exam's favourite exercise is *being* the assembler: given a short program, p
 
 ## Exam Notes
 
-### Cambridge 9618 A-Level — §4.2 (+ §4.3 in register form)
+### Cambridge 9618 AS & A-Level — §4.2 (+ §4.3 in register form; §20.1 low-level paradigm)
 
-- **The LO list verbatim:** the assembly↔machine-code relationship (one-to-one); the **two-pass assembler** — describe the stages *and* apply them to a given program (symbol table, then substitution); **trace** a given program; know the instruction **groups** (data movement, I/O, arithmetic, unconditional/conditional jumps, compare); use the **addressing modes** (immediate, direct, indirect, indexed, relative).
-- **Where marks live:** trace tables (one row per instruction, only changed cells; loops traced round by round); the `CMP`→`JPE`/`JPN` flag relationship; `#` vs no-`#`; hop-counting the modes (`LDD` vs `LDI` is the classic discriminator); and the forward-reference sentence answering "why two passes?"
-- **§4.3 lands here in practice:** `AND`/`OR`/`XOR`/`LSL`/`LSR` **on register contents** — masking a bit flag, shifting for ×2 — with the full mechanics (and the rotate-vs-shift distinction §4.3 names as cyclic shifts) in [[Bitwise Operations]].
+- **The LO list verbatim (AS §4.2):** the assembly↔machine-code relationship (one-to-one); the **two-pass assembler** — describe the stages *and* apply them to a given program (symbol table, then substitution); **trace** a given program; know the instruction **groups** (data movement, I/O, arithmetic, unconditional/conditional jumps, compare); use the **addressing modes** (immediate, direct, indirect, indexed, relative).
+- **Where marks live:** trace tables (one row per instruction, only changed cells; loops traced round by round); the `CMP`→`JPE`/`JPN` flag relationship; `#` (or `B`/`&` binary/hex immediate literals) vs no prefix; `ADD #48` before `OUT` when printing a digit `0–9` as ASCII; hop-counting the modes (`LDD` vs `LDI` is the classic discriminator); and the forward-reference sentence answering "why two passes?"
+- **§4.3 lands here in practice (AS):** `AND`/`OR`/`XOR`/`LSL`/`LSR` **on register contents** — masking a bit flag, shifting for ×2 — with the full mechanics (and the rotate-vs-shift distinction §4.3 names as cyclic shifts) in [[Bitwise Operations]]. A-Level **§20.1** revisits these addressing modes under the low-level programming paradigm.
 
-### Cambridge 0478 IGCSE — §3.1.4
+### Cambridge 0478 IGCSE — §3.1.4 and §4.2 (1–2)
 
-- Concept depth only: machine code and assembly as **low-level languages**, the mnemonic idea (`LDA`, `ADD`, `STO` as readable stand-ins), and that an **assembler** translates to machine code. No tracing, no modes, no two-pass machinery — those are the A-Level's. One reliable mark: assembly is *specific to the processor*; high-level languages are portable.
+- Concept depth only: **§3.1.4** defines an instruction set as the list of machine-code commands a CPU can process; **§4.2** covers machine code and assembly as **low-level languages**, the mnemonic idea (`LDA`, `ADD`, `STO` as readable stand-ins), and that an **assembler** translates assembly language into machine code. No tracing, no modes, no two-pass machinery — those are 9618's. One reliable mark: assembly is *specific to the processor*; high-level languages are portable.
 
 ### IB / AP
 
-- **IB CS:** not examined — the 2027 course's programming strand is high-level (Java/Python) throughout; A1.2's "processing" stays at gates. This card is enrichment for IB students who ask what the JVM stands on.
+- **IB CS (first assessment 2027):** not examined — the programming strand is high-level (Java/Python) throughout; **A1.1.5** names machine-language execution only at FDE level, **A1.2** covers data representation and logic gates, and **A1.4.1 (HL)** covers interpreters, compilers, JIT, and bytecode interpreters (no assembler or assembly tracing). This card is enrichment for IB students who ask what bytecode stands on.
 - **AP CSA:** not examined (Java only). The mental model transfers anyway: the JVM's bytecode is exactly this idea one floor up.
 
 ## Beyond the syllabus
@@ -212,4 +214,3 @@ The exam's favourite exercise is *being* the assembler: given a short program, p
 - **Leads to:** [[CISC vs RISC]] — why instruction sets themselves disagree, and the war over what an instruction should be; [[Compilers and Interpreters]] — the translators that *design* machine code instead of transcribing it, where the one-to-one rule breaks and the interesting choices begin.
 - **Kindred:** [[Embedded Systems]] — where hand-written assembly still earns its keep (boot code, tight ISRs); [[Interrupt Handling]] — the return-from-interrupt and state-saving this card's instructions implement; [[Von Neumann machine]] — code-as-numbers is the stored-program idea, and assembly is its human handle.
 - **Leads to:** [[Programming Paradigms]] — the low-level paradigm beside the other three, and the five addressing modes run on a register machine.
-

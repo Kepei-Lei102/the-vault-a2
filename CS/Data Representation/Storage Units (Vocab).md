@@ -1,5 +1,7 @@
 ---
 chinese: 存储单位 (cúnchǔ dānwèi)
+aliases:
+  - 存储单位
 prerequisites:
   - "[[Number Bases]]"
 leads_to:

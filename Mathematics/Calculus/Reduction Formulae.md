@@ -1,5 +1,7 @@
 ---
 chinese: 积分递推公式 (jīfēn dìtuī gōngshì)
+aliases:
+  - 积分递推公式
 prerequisites:
   - "[[Integration by Parts]]"
   - "[[Integration]]"

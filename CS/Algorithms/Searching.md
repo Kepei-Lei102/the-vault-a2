@@ -1,5 +1,7 @@
 ---
 chinese: 查找 (cházhǎo)
+aliases:
+  - 查找
 prerequisites:
   - "[[Arrays]]"
   - "[[Recursion]]"
@@ -119,7 +121,7 @@ The question "how many halvings take you from $n$ down to 1?" is exactly the que
 | 1,000,000 | 1,000,000 | ~20 |
 | 1,000,000,000 | 1,000,000,000 | ~30 |
 
-Look at the last column. **Going from a thousand to a billion — a million-fold more data — adds only twenty comparisons.** Better still: every time you *double* the data, binary search needs just **one more** look. Linear search, doubling the data, doubles the work. That contrast — "double the data, add one step" versus "double the data, double the work" — is the single most important reason computer scientists sort things, and the reason this card comes before the one that names it.
+Look at the last column. **Going from a thousand to a billion — a million-fold more data — adds only twenty comparisons.** Better still: every time you *double* the data, binary search needs just **one more** look. Linear search, doubling the data, doubles the work. That contrast — "double the data, add one step" versus "double the data, double the work" — is the single most important reason computer scientists sort things, and the reason searching comes before the notation that names it.
 
 Watch it happen. Both searches start at the same instant and spend the *same* time on each look — but linear starts at the left edge and trudges, while binary starts in the **middle** and throws half the list away every step:
 
@@ -183,7 +185,7 @@ It will happily return a confident, *wrong* answer (or miss a value that's prese
 
 Binary search is famous for being *easy to write and hard to write correctly* — by one account most published versions were buggy for years. The traps: updating `low`/`high` to `mid` instead of `mid ± 1` (infinite loop), or using `<` instead of `<=` in the loop condition (misses the last element).
 
-**Fix.** Memorise a known-correct template, update strictly to `mid + 1` / `mid - 1`, keep `low <= high`, and compute `mid = low + (high - low) // 2`. That last form avoids a real bug: in fixed-width-integer languages (Java, C, Go) the naive `(low + high) // 2` can *overflow* when both indices are large, silently wrapping to a negative midpoint. Python's integers are arbitrary-precision, so the overflow can't happen here — but the `low + (high - low) // 2` habit is worth keeping, because the day you port the idea to Java it matters.
+**Fix.** Memorise a known-correct template, update strictly to `mid + 1` / `mid - 1`, keep `low <= high`, and compute `mid = low + (high - low) // 2`. That last form avoids a real bug: in fixed-width-integer languages (Java, C, Go) the naive `(low + high) // 2` can *overflow* when both indices are large (wrapping negative in Java/Go, undefined behaviour in C). Python's integers are arbitrary-precision, so the overflow can't happen here — but the `low + (high - low) // 2` habit is worth keeping, because the day you port the idea to Java it matters.
 
 ### 3. "Binary search is always better"
 
@@ -201,15 +203,15 @@ Binary search needs **random access** — jumping to `A[mid]` in one step. That'
 
 ### Cambridge 0478 (IGCSE CS)
 
-**§7.4 — Standard methods of solution**, whose "limited to" list is exactly five items: **linear search, bubble sort, totalling, counting, and finding maximum / minimum / average values**. This card closes the *search* item; the sort item is [[Sorting]]'s; the remaining three — totalling, counting and the max/min/average sweep — belong to none of them, which is why the row stays partial. Linear search is examinable as pseudocode plus a trace table (§7.7 is the trace-table row, §7.9 the write-and-amend row), and it will be asked over an array, so the indexing vocabulary of [[Arrays]] is assumed.
+**§7.4 — Standard methods of solution**, whose "limited to" list is exactly five items: **linear search, bubble sort, totalling, counting, and finding maximum / minimum / average values** (bubble sort is in [[Sorting]]). Linear search is examinable as pseudocode plus a trace table (§7.7 is the trace-table row, §7.9 the write-and-amend row), and it will be asked over an array, so the indexing vocabulary of [[Arrays]] is assumed.
 
-**Binary search is not on 0478 at all** — the "limited to" list is closed, so a binary search offered where a linear one was asked for earns nothing. This is the sharpest board difference on the card: the algorithm this whole card builds toward is A-Level only.
+**Binary search is not on 0478 at all** — the "limited to" list is closed, so a binary search offered where a linear one was asked for earns nothing. This is the sharpest board difference here: binary search is A-Level only.
 
 ### Cambridge 9618 (A-Level CS)
 
-**§10.2 — Arrays** is where searching first appears: the LO is "write pseudocode to **process array data** — search using a linear search". So at AS the search is a *thing you do to an array*, and the mark is for the loop over indices, not for a named algorithm. The row itself belongs to [[Arrays]] — the bounds, the index vocabulary and the choice of structure — and this card supplies only the processing half of it.
+**§10.2 — Arrays** is where searching first appears: the LO is "write pseudocode to **process array data** — search using a linear search". So at AS the search is a *thing you do to an array*, and the mark is for the loop over indices, not for a named algorithm. Array bounds, index vocabulary and the choice of structure are covered in [[Arrays]].
 
-**§19.1 — Algorithms** is where it becomes the algorithm itself, and the verb changes to **write**: an algorithm for linear search, an algorithm for binary search, **the conditions necessary for binary search**, and **how binary-search performance varies with the number of data items**. Both are also examined at a keyboard on Paper 4. This card closes both rows — linear and binary, each with correctness reasoning and an iterative trace.
+**§19.1 — Algorithms** is where it becomes the algorithm itself, and the verb changes to **write**: an algorithm for linear search, an algorithm for binary search, **the conditions necessary for binary search**, and **how binary-search performance varies with the number of data items**. Both are also examined at a keyboard on Paper 4, each with correctness reasoning and an iterative trace.
 
 Two traps worth knowing. The conditions question wants *sorted* **and** *random access* — a sorted linked list defeats binary search, and that is the discriminator. And "algorithmic efficiency" is **not** an AS row: the formal comparison lives in §19.1's Big O bullet, handled in [[Big-O Notation]]. Bubble and insertion sort, the other half of both rows, are in [[Sorting]].
 
@@ -217,15 +219,19 @@ Two traps worth knowing. The conditions question wants *sorted* **and** *random 
 
 **Topic 4.14 — Searching Algorithms** is linear search only: from either end of an array or `ArrayList`, and row by row through a 2D array. **Binary search belongs to topic 4.17 (Recursive Searching and Sorting)**, which asks for the result of each iteration, states that the data must be sorted, and notes that the algorithm can be written with a loop or recursively; see [[Recursion]]. No other search algorithm is in the course. The exam is in Java, so the ideas here carry over and the syntax does not.
 
-### IB Computer Science (B2.4)
+### IB Computer Science (2027, B2.4.2)
 
-Both searches are **named statements**: linear and binary search at SL, with the compare-efficiency framing ("why does binary need a sorted list, and what does it buy?"). The 9618 trace discipline transfers whole — IB asks the same walk-through in scenario dress, usually alongside its sorting siblings. The `curriculum/IB-CS` claim here is exactly this subsection.
+**B2.4.2 (SL and HL):** construct and trace algorithms to implement a **linear search** and a **binary search** for data retrieval, compare their differences in efficiency, and choose a search technique for a given scenario (for example, searching a sorted/indexed list of names versus an unindexed phone-number column). Recursive programming algorithms (B2.4.4–B2.4.5) are **HL only**, so at SL binary search is iterative.
+
+### Where it is *not* examined
+
+Binary search is not examined on Cambridge 0478 (§7.4 restricts searching to linear search). Neither search algorithm is examined on the mathematics boards (Cambridge 0580, 0606, 9709, 9231; IB AA/AI; AP Calculus).
 
 ## Connections
 
-- **Prerequisite:** [[Arrays]] — the structure both algorithms walk, and the reason binary search is possible at all: jumping straight to the middle element is the array's constant-time indexing. [[Recursion]] — binary search is its canonical divide-and-conquer example (Recursion reserves this card as the place that pays that promise off). [[Logarithms]] — the $\log_2 n$ that the halving produces. [[Sequences]] — the mathematical view of an indexed list.
-- **Next:** [[Sorting]] — the algorithm that *creates* the sorted order binary search depends on (selection / insertion / merge). [[Big-O Notation]] — the formal language for the $n$-vs-$\log n$ gap this card makes you feel; it comes *after* you have algorithms to compare.
-- **Bay:** the first card in `CS/Algorithms/`. Its quiet partner is [[Recursion]] (over in `CS/Foundations/` — the *algorithm of algorithms*, the control structure this catalogue is written in). Neighbours in the wider CS tree: [[Logic Gates]] and [[Information Theory]].
+- **Prerequisite:** [[Arrays]] — the structure both algorithms walk, and the reason binary search is possible at all: jumping straight to the middle element is the array's constant-time indexing. [[Recursion]] — binary search is its canonical divide-and-conquer example. [[Logarithms]] — the $\log_2 n$ that the halving produces. [[Sequences]] — the mathematical view of an indexed list.
+- **Next:** [[Sorting]] — the algorithm that *creates* the sorted order binary search depends on (selection / insertion / merge). [[Big-O Notation]] — the formal language for the $n$-vs-$\log n$ gap felt above; it comes *after* you have algorithms to compare.
+- **Neighbours:** its quiet structural partner is [[Recursion]] — the divide-and-conquer control structure underneath recursive binary search. Neighbours in the wider CS tree: [[Logic Gates]] and [[Information Theory]].
 
 ---
 

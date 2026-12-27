@@ -7,14 +7,11 @@ prerequisites:
   - "[[Cross Product]]"
   - "[[Electric Field]]"
   - "[[Electric Current]]"
-  - "[[Stories/The War of the Currents]]"
-  - "[[The War of the Currents]]"
   - "[[Circular Motion]]"
 leads_to:
   - "[[Particle Physics]]"
   - "[[Electromagnetic Induction]]"
   - "[[Maxwell's Equations]]"
-  - "[[Stories/Franklin's Coin Flip]]"
   - "[[Franklin's Coin Flip]]"
 tags:
   - subject/physics
@@ -85,7 +82,7 @@ A wire carrying current $I$, with length $L$ inside a field $B$, at angle $\thet
 $$F = BIL\sin\theta,$$
 
 maximum when wire ⊥ field, zero when parallel. Direction: **Fleming's left hand** (左手定则) — first finger along the **F**ield, second finger along the **C**urrent, and the thumb reports the **M**otion the force wants. In vector language it is $\mathbf{F} = I\,\mathbf{L} \times \mathbf{B}$ — the same cross product, wearing a wire.
-![[lorentz-hand-rules.png|697]]
+![[lorentz-hand-rules.webp|697]]
 **Where the formula comes from.** A current is not a new kind of object; it is a parade of drifting charges, and the wire's force is just their individual forces added up. *Tool: count the marchers.* In length $L$ of wire with $n$ carriers per unit volume, cross-section $A$, charge $q$, drift speed $v$: there are $N = nAL$ of them, each feeling $Bqv$ (next section). Total:
 
 $$F = (nAL)(Bqv) = B\,(nAqv)\,L = BIL,$$
@@ -142,7 +139,9 @@ Charges at that speed sail through dead straight; slower ones bend with the elec
 
 Run a current through a flat slab with a field $\mathbf{B}$ through its face. The drifting carriers get shoved **sideways** (same law, indoors now) and pile up along one edge, leaving the opposite edge oppositely charged.
 
-![[lorentz-hall.svg|697]]The pile-up builds an internal electric field that pushes back on later carriers, and it grows until the two forces balance — $qE_{\text{internal}} = Bqv$ — a steady-state that appears as a measurable voltage across the slab, the **Hall voltage**:
+![[lorentz-hall.svg|697]]
+
+The pile-up builds an internal electric field that pushes back on later carriers, and it grows until the two forces balance — $qE_{\text{internal}} = Bqv$ — a steady-state that appears as a measurable voltage across the slab, the **Hall voltage**:
 
 $$V_H = \frac{BI}{ntq}$$
 

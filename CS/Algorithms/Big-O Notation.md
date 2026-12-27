@@ -1,5 +1,7 @@
 ---
 chinese: 大O记号 (dà-O jìhào)
+aliases:
+  - 大O记号
 prerequisites:
   - "[[Searching]]"
   - "[[Sorting]]"
@@ -164,7 +166,7 @@ $$\underbrace{n}_{\text{work per level}} \;\times\; \underbrace{\log_2 n}_{\text
 
 That is the entire secret. The $n$ is the merge sweep; the $\log n$ is the splitting depth; $n\log n$ is **one linear sweep at each level of a halving.** It sits between $n$ and $n^2$ because it's $n$ done $\log n$ times instead of $1$ time ($O(n)$) or $n$ times ($O(n^2)$).
 
-**Quicksort is the same story, on average, for the same reason.** Each round of partitioning touches all $n$ elements ($O(n)$ per level), and a *good* pivot halves the range — so $\log n$ levels, giving $n\log n$. Its worst case is the punchline of this whole framing: a *bad* pivot peels off one element at a time, so there are $n$ levels instead of $\log n$, and the cost becomes $n \times n = O(n^2)$. **Same work per level; different number of levels.** That single sentence is why pivot choice is the whole game in [[Sorting|quicksort]]. (The [[#Beyond Syllabus|Master Theorem]] below is the formula that generalises this level-counting to any divide-and-conquer recurrence.)
+**Quicksort is the same story, on average, for the same reason.** Each round of partitioning touches all $n$ elements ($O(n)$ per level), and a *good* pivot halves the range — so $\log n$ levels, giving $n\log n$. Its worst case is the punchline of this whole framing: a *bad* pivot peels off one element at a time, so there are $n$ levels instead of $\log n$, and the cost becomes $n \times n = O(n^2)$. **Same work per level; different number of levels.** That single sentence is why pivot choice is the whole game in [[Sorting|quicksort]]. (The **Master Theorem** in Beyond Syllabus below is the formula that generalises this level-counting to any divide-and-conquer recurrence.)
 
 ## Space complexity — the other axis
 

@@ -1,11 +1,10 @@
 ---
 chinese: 数据安全 (shùjù ānquán)
+aliases:
+  - 数据安全
 prerequisites:
   - "[[Operating Systems]]"
-  - "[[SQL]]"
   - "[[Error Detection and Correction]]"
-  - "[[Famous for the Wrong Thing]]"
-  - "[[The Internet and the Web]]"
 leads_to:
   - "[[Ethics and Ownership]]"
   - "[[Encryption]]"
@@ -64,7 +63,7 @@ Three questions, asked of every system that holds data worth holding: *can the w
 | Authentication | 认证 | 密码 / 生物识别 / 两步验证 |
 | Firewall | 防火墙 | 按规则过滤进出的网络流量 |
 | Validation vs Verification | 验证 vs 核验 | 检查"合理" vs 检查"和原件一样" |
-| Encryption | 加密 | 就算被偷走也读不懂——[[Encryption]] |
+| Encryption | 加密 | 就算被偷走也读不懂——**Encryption** *(not yet released)* |
 
 ---
 
@@ -113,7 +112,7 @@ For each threat, a countermeasure — and the exam wants the *how*, not the name
 - **Proxy server** acts as an intermediary: a client sends a request to it, and it requests the resource on the client’s behalf. An organisation can filter destinations or content centrally and conceal client addresses from the destination. A proxy is not automatically an encrypted connection; HTTPS/TLS still supplies protection in transit.
 - **Firewall** monitors traffic in and out and rejects anything not matching its rules (a blacklist or whitelist of addresses; closing ports known to be used by attackers). It is the network wall, not a scanner of content.
 - **Anti-malware** scans files against a database of known-malware signatures (and, increasingly, behaviour) and quarantines or deletes matches. It must be *kept updated*, because the signature database is only as good as its last update — which is why **automatic software updates** are a control in their own right: most breaches exploit a hole that was patched months earlier.
-- **Encryption** scrambles data so that intercepting it yields nothing without the key. It is the last-line defence: it does not stop the theft, it makes the theft worthless. The mechanism — symmetric vs asymmetric keys, public and private — is [[Encryption]].
+- **Encryption** scrambles data so that intercepting it yields nothing without the key. It is the last-line defence: it does not stop the theft, it makes the theft worthless. The mechanism — symmetric vs asymmetric keys, public and private — is **Encryption** *(not yet released)*.
 
 ![[data-security-crack-time.svg|700]]
 
@@ -163,7 +162,7 @@ Integrity is the 9618 §6.2 half, and it turns on a distinction students routine
 
 **Every login you have.** When you set a password, a good site never stores it — it stores a **salted hash**: a one-way fingerprint ([[Hash Tables]]' cryptographic cousin) with a random salt so that two people with the same password get different fingerprints, run through a deliberately slow function so that a stolen database cannot be brute-forced. When the 2013 Adobe breach exposed 150 million passwords stored the *wrong* way, "123456" was instantly readable for millions of accounts. The hands-on below builds the right version in three lines.
 
-**Every https.** The padlock is [[Encryption]] and the SSL/TLS handshake of 9618 §17: your browser and the server agree on a key no eavesdropper can compute, so the café wifi carries your bank login as noise. The card that dropped from HTTP to HTTPS is the same threat — interception — answered by encryption.
+**Every https.** The padlock is **Encryption** *(not yet released)* and the SSL/TLS handshake of 9618 §17: your browser and the server agree on a key no eavesdropper can compute, so the café wifi carries your bank login as noise. The card that dropped from HTTP to HTTPS is the same threat — interception — answered by encryption.
 
 **Every patch Tuesday.** The largest breaches of the last decade were not clever: **WannaCry** (May 2017) shut down hospitals across the UK's NHS and 200,000 machines in 150 countries using a Windows hole Microsoft had patched *two months earlier*; **Equifax** (2017) leaked 147 million people's records through an Apache Struts hole patched *six months earlier*. "Keep software updated" is the least glamorous line on the syllabus and the one that would have stopped both.
 
@@ -244,12 +243,12 @@ Everything here runs on the student's own machine, with tools already installed.
 
 - **§6.1 Data Security:** the security/privacy/integrity distinction; the need to protect *both* data and the system; security measures from a stand-alone PC to a network (user accounts, passwords, authentication incl. digital signatures and biometrics, firewall, anti-virus, anti-spyware, encryption); the network/internet threats (malware, hackers, phishing, pharming); methods to restrict each; and access rights + encryption as data-protection measures.
 - **§6.2 Data Integrity:** validation vs verification; the named validation checks (range, format, length, presence, existence, limit, check digit); verification on entry (visual check, double entry) and on transfer (parity — byte and block — and checksum). The validation checks and the transfer verification are [[Error Detection and Correction]].
-- **§17.1 Encryption** (symmetric/asymmetric keys, SSL/TLS, digital certificates and signatures, quantum cryptography) is [[Encryption]] — the A2 depth pass on the encryption line named here.
+- **§17.1 Encryption** (symmetric/asymmetric keys, SSL/TLS, digital certificates and signatures, quantum cryptography) is **Encryption** *(not yet released)* — the A2 depth pass on the encryption line named here.
 - Question shapes: state-how-each-protects (firewall/encryption/passwords, 1 each); validation-and-use table (identify + apply); threat description + restriction method + matching description (3 each); one-difference-one-similarity (pharming/phishing).
 
 ### IB Computer Science (A2.4 Network security)
 
-- Network security sits in A2.4 with authentication, encryption and the threat/countermeasure pairing; the encryption depth is [[Encryption]]. This card carries the threat-and-defence framing; the network specifics are the networks bay.
+- Network security sits in A2.4 with authentication, encryption and the threat/countermeasure pairing; the encryption depth is **Encryption** *(not yet released)*. This card carries the threat-and-defence framing; the network specifics are the networks bay.
 
 ### Not examined on…
 
@@ -277,7 +276,7 @@ Everything here runs on the student's own machine, with tools already installed.
    - [[Operating Systems]] — access rights, user accounts and memory protection are the OS's job; this card is the threat model those features answer, and Beyond is that memory protection seen from the attacker's side.
    - [[SQL]] — SQL injection is the database face of "valid is not safe"; the parameterised query is that card's fix, and the same lesson as validation here.
    - [[Error Detection and Correction]] — the integrity half: parity, checksum and the check digit are §6.2's transfer-verification, worked in full there.
-- **Child:** [[Encryption]] — the last-line defence, the mechanism (symmetric/asymmetric, public/private keys, SSL/TLS, digital certificates) that this card names and 9618 §17 examines.
+- **Child:** **Encryption** *(not yet released)* — the last-line defence, the mechanism (symmetric/asymmetric, public/private keys, SSL/TLS, digital certificates) that this card names and 9618 §17 examines.
 - **Uses:** [[Hash Tables]] — the cryptographic hash behind salted password storage, the resisting-an-opponent cousin of the table hash; [[Arrays]] and [[Von Neumann machine]] — the buffer overflow is their code-is-data shadow made into an attack; [[Decouple and Recouple]] — memory safety as a coupling the language enforces so the programmer cannot forget it.
-- **Related:** [[Networks]] — firewalls, proxies and interception are network-layer; **Data Protection and Privacy** *(not yet released)* — the legal side (PIPL, GDPR) of the privacy property; [[File Systems]] — the other face of data security: *deleting* a file only unlinks it, formatting only rewrites the metadata, an SSD's TRIM erases lazily, and the only real erase is key destruction — data remanence is the privacy leak nobody sees.
+- **Related:** **Networks** *(not yet released)* — firewalls, proxies and interception are network-layer; **Data Protection and Privacy** *(not yet released)* — the legal side (PIPL, GDPR) of the privacy property; [[File Systems]] — the other face of data security: *deleting* a file only unlinks it, formatting only rewrites the metadata, an SSD's TRIM erases lazily, and the only real erase is key destruction — data remanence is the privacy leak nobody sees.
 - **Misconception traps cleared:** a password is stored somewhere; antivirus makes you safe; validation checks truth; encryption stops entry; a firewall scans for viruses; hacking is a lone genius.

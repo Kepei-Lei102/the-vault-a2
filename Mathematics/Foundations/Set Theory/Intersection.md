@@ -1,5 +1,7 @@
 ---
 chinese: 交集 (jiāojí)
+aliases:
+  - 交集
 prerequisites:
   - "[[Set]]"
   - "[[Element]]"
